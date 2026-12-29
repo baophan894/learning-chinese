@@ -10,6 +10,7 @@ export function getSoundEnabled() {
 
 export function setSoundEnabled(enabled: boolean) {
   soundEnabled = enabled;
+  if (!enabled && typeof window !== "undefined") window.speechSynthesis?.cancel();
   if (typeof window !== "undefined") localStorage.setItem("photau_sound", enabled ? "on" : "off");
 }
 
@@ -83,7 +84,7 @@ export function speakChinese(text: string, rate = 0.9) {
     utter.rate = rate;
     utter.pitch = 1.05;
     const voices = window.speechSynthesis.getVoices();
-    const zhVoice = voices.find((v) => v.lang.includes("zh"));
+    const zhVoice = voices.find((v) => /^(zh[-_](CN|Hans)|cmn)/i.test(v.lang));
     if (zhVoice) utter.voice = zhVoice;
     window.speechSynthesis.speak(utter);
   } catch {

@@ -2,9 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
-import AuthScreen from "./AuthScreen";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { ArrowLeft, Dices, Play, Store } from "lucide-react";
+
+const AuthScreen = dynamic(() => import("./AuthScreen"));
 import { LuckyCat, PlayerArt, DEFAULT_APPEARANCE, SKINS, HAIRS, OUTFITS, type Appearance } from "./assets/CityArt";
-import { CityWorld } from "./assets/CityWorld";
+
 import { UserProfile, startNewGame, hasGuestGame, resumeGuestGame } from "@/lib/store";
 import { getSoundEnabled, setSoundEnabled, playClickSound } from "@/lib/sound";
 
@@ -29,6 +33,12 @@ export default function GameWelcome({ onLogin }: { onLogin: (u: UserProfile) => 
     setAppearance({ gender: rand(2) ? "male" : "female", skin: rand(SKINS.length), hair: rand(HAIRS.length),
       style: rand(6), outfit: rand(OUTFITS.length), accessory: rand(4) });
   };
+  useEffect(() => {
+    if (screen !== "creator") return;
+    const preload = new window.Image();
+    preload.src = "/art/shops1.webp";
+  }, [screen]);
+
   if (screen === "account") return <div className="account-screen">
     <button className="account-back" onClick={() => setScreen("welcome")}>← Về màn hình đầu</button>
     {hasGuestGame() && <button className="resume-guest game-button" onClick={() => {
@@ -38,6 +48,7 @@ export default function GameWelcome({ onLogin }: { onLogin: (u: UserProfile) => 
     <AuthScreen onLogin={onLogin} />
   </div>;
   if (screen === "creator") return <main className="creator-screen">
+    <button className="account-back" aria-label="Về màn hình đầu" onClick={() => setScreen("welcome")}><ArrowLeft size={21}/></button>
     <div className="creator-layout">
       <section className="creator-preview">
         <h2 className="font-brush">我的样子</h2>
@@ -71,37 +82,29 @@ export default function GameWelcome({ onLogin }: { onLogin: (u: UserProfile) => 
             <button key={v} className={appearance.accessory === i ? "chosen" : ""} onClick={() => change({accessory:i})}>{v}</button>)}</div></>}
           <label className="name-field">Tên nhân vật <input value={name} maxLength={24} onChange={e => setName(e.target.value)} placeholder="Chủ tiệm" /></label>
         </div>
-        <div className="creator-actions"><button className="game-button secondary" onClick={randomize}>🎲 Ngẫu nhiên</button>
-          <button className="game-button" onClick={() => { playClickSound(); onLogin(startNewGame(name.trim() || "Chủ tiệm", appearance)); }}>Xong · ra phố</button></div>
+        <div className="creator-actions"><button className="game-button secondary" onClick={randomize}><Dices size={18}/> Ngẫu nhiên</button>
+          <button className="game-button" onClick={() => { playClickSound(); onLogin(startNewGame(name.trim() || "Chủ tiệm", appearance)); }}>Ra phố</button></div>
       </section>
     </div>
   </main>;
   return <main className="welcome-screen">
-    <div className="welcome-city"><CityWorld /></div>
-    <div className="welcome-shade" />
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcSet="/art/portrait.webp" />
+      <Image src="/art/cover.webp" alt="" unoptimized loading="eager" fetchPriority="high" fill />
+    </picture>
     <SoundButton />
-    <div className="welcome-brand"><div className="font-brush">唐人街小卖部</div><p>Học từ vựng tiếng Trung miễn phí</p></div>
-    <section className="welcome-card">
-      <div className="welcome-illustration" aria-hidden="true">
-        <svg viewBox="0 0 220 230">
-          <g stroke="#493126" strokeWidth="3.5" strokeLinejoin="round">
-            <rect x="32" y="70" width="156" height="123" fill="#fff2dd" />
-            <path d="M19 75 L34 45 H185 L201 75Z" fill="#638d88" />
-            <rect x="65" y="84" width="92" height="26" rx="4" fill="#cf342e" />
-            <text x="111" y="104" fontSize="20" textAnchor="middle" fill="#f4c652" stroke="none" className="font-brush">小卖部</text>
-            <rect x="91" y="122" width="40" height="71" fill="#b7dce0" />
-          </g>
-          <g transform="translate(27 129) scale(.72)"><PlayerArt /></g>
-        </svg>
-        <div className="welcome-cat"><LuckyCat /></div>
-      </div>
-      <div className="welcome-copy"><p className="eyebrow">GAME HỌC TIẾNG TRUNG MIỄN PHÍ</p>
-        <h1>Mở tiệm tạp hoá ở phố Tàu</h1>
-        <p>Mỗi món hàng là một từ tiếng Trung.</p>
-        <p className="welcome-note">Chưa biết tiếng Trung? Không sao, chơi là biết!</p>
-        <div className="welcome-actions"><button className="text-link" onClick={() => setScreen("account")}>Đã có tiệm? Chơi tiếp</button>
-          <button className="game-button" onClick={() => { playClickSound(); setScreen("creator"); }}>Chơi ngay ▶</button></div>
-      </div>
-    </section>
+    <div className="title-art">
+      <h1><span>Phố Tàu</span> <span>Làm Giàu</span></h1>
+      <div className="ribbon"><span lang="zh-CN">唐人街小卖部</span></div>
+      <p>Mở tiệm, học tiếng Trung mỗi ngày</p>
+    </div>
+    <div className="start-actions">
+      <button className="game-button start" onClick={() => { playClickSound(); setScreen("creator"); }}>
+        <Play size={21} fill="currentColor" /> Chơi ngay
+      </button>
+      <button className="game-button secondary" onClick={() => setScreen("account")}>
+        <Store size={19}/> Đã có tiệm
+      </button>
+    </div>
   </main>;
 }

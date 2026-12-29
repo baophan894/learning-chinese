@@ -2,26 +2,29 @@
 
 import React, { useMemo, useState } from "react";
 import confetti from "canvas-confetti";
-import { ArrowLeft, Coins, RotateCcw, CheckCircle2, Volume2 } from "lucide-react";
+import { ArrowLeft, Languages, Coins, RotateCcw, CheckCircle2, Volume2 } from "lucide-react";
 import { shuffled, useGameSeed } from "@/lib/shuffle";
-import { SENTENCE_PUZZLES } from "@/data/hanziData";
+import { type Level, SENTENCE_PUZZLES } from "@/data/hanziData";
 import { playClickSound, playCoinSound, playErrorSound, playSuccessSound, speakChinese } from "@/lib/sound";
 
 interface SentenceBridgeGameProps {
+  level: Level;
   onExit: () => void;
-  onFinish: (coins: number, xp: number) => void;
+  onFinish: (coins: number, xp: number, combo?: number) => void;
 }
 
-export default function SentenceBridgeGame({ onExit, onFinish }: SentenceBridgeGameProps) {
+export default function SentenceBridgeGame({ level, onExit, onFinish }: SentenceBridgeGameProps) {
   const seed = useGameSeed();
-  const puzzles = useMemo(() => shuffled(SENTENCE_PUZZLES, seed).slice(0, 4), [seed]);
+  const puzzles = useMemo(() => shuffled(SENTENCE_PUZZLES.filter(s => level === "all" || s.hsk === level), seed).slice(0, 4), [level, seed]);
   const [idx, setIdx] = useState(0);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "finished">("playing");
 
   const current = puzzles[idx];
   const scrambled = useMemo(() => {
-    return shuffled(current.hanziTokens.map((text, origIdx) => ({ text, origIdx })), seed + idx + 1);
+    const tokens = shuffled(current.hanziTokens.map((text, origIdx) => ({ text, origIdx })), seed + idx + 1);
+    if (tokens.every((item,i) => i === item.origIdx)) tokens.reverse();
+    return tokens;
   }, [current, seed, idx]);
 
   const builtSentence = selectedIndices.map((i) => scrambled[i].text);
@@ -45,7 +48,7 @@ export default function SentenceBridgeGame({ onExit, onFinish }: SentenceBridgeG
       setStatus("correct");
       setTimeout(() => {
         if (idx + 1 >= puzzles.length) {
-          confetti({ particleCount: 65, spread: 75, origin: { y: 0.6 } });
+          confetti({ disableForReducedMotion: true, particleCount: 65, spread: 75, origin: { y: 0.6 } });
           setStatus("finished");
         } else {
           setIdx((i) => i + 1);
@@ -71,18 +74,15 @@ export default function SentenceBridgeGame({ onExit, onFinish }: SentenceBridgeG
             <ArrowLeft className="w-4 h-4" /> Quay lại
           </button>
           <span className="text-xs font-bold text-amber-300">
-            Nhịp cầu {idx + 1} / {puzzles.length}
+            Câu {idx + 1} / {puzzles.length}
           </span>
         </div>
 
         {status !== "finished" ? (
           <div className="max-w-xl mx-auto space-y-6">
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2 text-center">
-              <p className="text-xs text-amber-300 font-bold uppercase tracking-wider">
-                🌉 Xây Cầu Giao Tiếp Quán Ăn
-              </p>
               <p className="text-lg font-extrabold text-white">&ldquo;{current.meaning}&rdquo;</p>
-              <p className="text-xs text-stone-400">Ngữ cảnh: {current.context}</p>
+              <p className="text-xs text-stone-400">{status === "correct" ? current.pinyin : status === "wrong" ? "Chưa đúng, hãy đổi thứ tự các thẻ." : current.context}</p>
             </div>
 
             {/* Bridge Planks Slot */}
@@ -97,7 +97,7 @@ export default function SentenceBridgeGame({ onExit, onFinish }: SentenceBridgeG
             >
               {builtSentence.length === 0 ? (
                 <span className="text-xs text-stone-500">
-                  Chạm các thẻ chữ Hán bên dưới để lát ván cầu theo đúng thứ tự...
+                  Chạm các thẻ để ghép câu. Chạm lại để gỡ từ.
                 </span>
               ) : (
                 selectedIndices.map((sIdx) => (
@@ -133,22 +133,22 @@ export default function SentenceBridgeGame({ onExit, onFinish }: SentenceBridgeG
               })}
             </div>
 
-            <div className="flex items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <button
-                onClick={() => setSelectedIndices([])}
+                disabled={status !== "playing"} onClick={() => setSelectedIndices([])}
                 className="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-bold text-stone-300 inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Xếp lại
               </button>
               <button
-                disabled={selectedIndices.length !== current.hanziTokens.length}
+                disabled={status !== "playing" || selectedIndices.length !== current.hanziTokens.length}
                 onClick={checkBridge}
-                className="px-6 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 text-stone-950 text-xs font-extrabold inline-flex items-center gap-1.5"
+                className="px-3 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 text-stone-950 text-xs font-extrabold inline-flex items-center gap-1.5"
               >
-                <CheckCircle2 className="w-4 h-4" /> Kiểm Tra Cầu
+                <CheckCircle2 className="w-4 h-4" /> Kiểm tra
               </button>
               <button
-                onClick={() => speakChinese(current.hanziTokens.join(""))}
+                aria-label="Nghe phát âm" onClick={() => speakChinese(current.hanziTokens.join(""))}
                 className="p-2.5 rounded-xl bg-amber-500/15 text-amber-300"
                 title="Nghe gợi ý"
               >
@@ -158,8 +158,8 @@ export default function SentenceBridgeGame({ onExit, onFinish }: SentenceBridgeG
           </div>
         ) : (
           <div className="py-10 text-center space-y-4">
-            <div className="text-5xl">🌉</div>
-            <h3 className="text-2xl font-extrabold text-white">Qua Cầu Thành Công!</h3>
+            <Languages className="mx-auto text-amber-300" size={44} />
+            <h3 className="text-2xl font-extrabold text-white">Ghép câu thành công!</h3>
             <p className="text-sm text-stone-300">
               Bạn đã ghép chuẩn {puzzles.length} câu giao tiếp Phố Tàu! Nhận{" "}
               <strong className="text-amber-300">+85 Xu</strong> &{" "}

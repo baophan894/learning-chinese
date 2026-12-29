@@ -1,41 +1,48 @@
 # Phố Tàu Làm Giàu
 
-Game trình duyệt học tiếng Trung bằng cách mở tiệm, đi dạo phố, học từ ở chợ và chơi minigame.
+Trò chơi trình duyệt cho người Việt học tiếng Trung. Mở tiệm, đi chợ, phục vụ khách và luyện chữ Hán ở quán trà.
 
-## Chạy tại máy
+## Chạy và kiểm tra
 
-Yêu cầu Node.js 20.9 trở lên và npm.
+Dùng Node.js 22.13+ hoặc 24 để chạy cả ứng dụng và bộ kiểm thử TypeScript tích hợp của Node.
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Mở http://localhost:3000. Chọn **Chơi ngay** để tạo nhân vật và bắt đầu. Người chơi có thể chạm cửa tiệm để vào, chạm đường để di chuyển hoặc dùng phím A/D và ←/→. Nút Cài đặt mở nhiệm vụ, nâng cấp và hướng dẫn.
+Mở http://localhost:3000. Chọn **Chơi ngay** để tạo nhân vật hoặc **Đã có tiệm** để tiếp tục trên cùng trình duyệt.
 
-## Kiểm tra và build
-
-```bash
+```sh
+npm test
 npx tsc --noEmit
 npm run lint
 npm run build
 npm start
 ```
 
-## Lưu tiến trình
+## Cách chơi
 
-Tài khoản, nhân vật và tiến trình được lưu trong localStorage của trình duyệt. Từ màn hình đầu, chọn **Đã có tiệm? Chơi tiếp** để đăng nhập hoặc tiếp tục tiệm khách trên cùng trình duyệt. Xóa dữ liệu trình duyệt sẽ xóa tiến trình. Cơ chế tài khoản cục bộ phục vụ bản chơi thử, chưa có máy chủ xác thực.
+- Chạm một tiệm hay cư dân để đi tới. Chạm đường, dùng cụm nút điều hướng, WASD hoặc phím mũi tên để tự đi. Bản đồ đưa bạn đến thẳng một trong tám tiệm.
+- Tại chợ sỉ, chọn món, xem chữ, nghe rồi trả lời. Lần đầu nhập đúng từng món nhận 15 xu và 18 XP. Ôn lại giúp bổ sung hàng. Trong tiệm, chọn đúng món khách gọi để giao đủ số lượng. Xem nghĩa sẽ bỏ phần tiền boa.
+- Tiệm bánh, quán mì, tiệm may và tiệm đèn có bài học riêng. Các từ trả lời đúng được ghi vào sổ từ.
+- Chọn **Luyện HSK** để vào quán trà. Chọn cấp cho cả năm trò chơi. Sổ từ có thêm bộ lọc chủ đề. Phát âm dùng giọng tiếng Trung do trình duyệt và thiết bị cung cấp.
+- Nhiệm vụ tính theo ngày trên máy người chơi. Mở cài đặt để xem XP, ngọc, nâng cấp, hướng dẫn và đăng xuất.
 
-## Công nghệ
+## Nội dung học
 
-Next.js, React, TypeScript và Tailwind CSS. Cảnh phố và nhân vật được vẽ bằng SVG trong `src/components/assets`. Dữ liệu từ vựng và nâng cấp nằm trong `src/data`.
+Từ và pinyin được đối chiếu theo phần từ vựng của [đề cương HSK 3.0](https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf), trang in 77–101. Bộ luyện chọn lọc gồm 43 từ cấp 1, 23 từ cấp 2 và 26 từ cấp 3. Chế độ **Tất cả** bao gồm thêm 17 mục mở rộng. Các câu ghép do trò chơi biên soạn gồm 5 câu mỗi cấp và 7 câu tình huống trong phố. Phạm vi này không bao phủ toàn bộ từ vựng hoặc cấu trúc đề thi chính thức.
 
-## Phố và người chơi
+Dữ liệu ở `src/data/hanziData.ts`, `src/data/shelf.ts` và `src/data/shopData.ts`. Trường `hsk: 0` dùng cho từ và cụm từ theo chủ đề. Giữ nguyên các ID khi chỉnh sửa để bảo toàn tiến trình cũ. Kiểm thử ở `tests/learning.test.mjs` kiểm tra từ trùng, pinyin, bộ lọc, liên kết hàng hóa, lượng từ và cách tính tiền.
 
-- Đi bằng WASD, phím mũi tên, cụm bốn nút hoặc chạm vào mặt đường.
-- Chọn cửa hàng hay cư dân để nhân vật đi tới. Cư dân có câu tiếng Trung và nút nghe.
-- Phố có tám cửa hàng. Tiệm bánh, quán mì, tiệm may và tiệm đèn có bài học từ vựng riêng.
-- Các phiên đang ở phố trao đổi vị trí và lời chào qua `/api/presence`. Mở hai trình duyệt kết nối cùng máy chủ để gặp nhau.
-- Presence hiện lưu trong bộ nhớ của một tiến trình Node, hết hạn sau 12 giây. Khi triển khai nhiều instance cần kho dùng chung như Redis để tất cả người chơi thấy nhau. Tiến trình học vẫn lưu trong trình duyệt.
+## Hình ảnh và hiệu năng
 
-Các hình phố và nhân vật là SVG nguyên bản trong `src/components/assets`.
+Tranh riêng định dạng WebP nằm trong `public/art`. Màn đầu dùng phần tử picture để chọn một trong hai tranh theo tỷ lệ màn hình. Các phòng tải theo nhu cầu. Hai bảng hình cửa tiệm và một bảng món ăn được dùng lại trong SVG. Chữ trên biển hiệu do ứng dụng hiển thị. Nhân vật tùy biến nằm trong `src/components/assets/CityArt.tsx`. Phông Nunito và Baloo 2 được đóng gói tại chỗ qua Fontsource.
+
+Khi thay tranh, kiểm tra ảnh dọc, ngang, tọa độ từng ô, nền trong suốt và chính tả của biển hiệu. Mỗi ảnh có tệp JSON ghi nguồn tạo. Kiểm tra thủ công ở chiều rộng 320, 390, 768 và 1366 px, bao gồm cả điện thoại xoay ngang.
+
+## Lưu trữ và kết nối
+
+Tiến trình và tài khoản thử nghiệm nằm trong localStorage. Xóa dữ liệu trình duyệt sẽ xóa tiến trình. Mật khẩu cục bộ của bản thử nghiệm chỉ được mã hóa dạng Base64, có thể đọc lại. Không dùng mật khẩu của dịch vụ khác. Dự án chưa có máy chủ xác thực hay đồng bộ tài khoản giữa các thiết bị.
+
+Khi ở phố, các phiên trao đổi tên nhân vật, ngoại hình, vị trí và trạng thái chào qua `/api/presence`. Dữ liệu hiện diện chỉ ở bộ nhớ của một tiến trình Node, hết hạn sau 12 giây. Các phiên ở những máy chủ khác nhau có thể không gặp được nhau.

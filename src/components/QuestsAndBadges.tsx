@@ -2,7 +2,7 @@
 
 import React from "react";
 import confetti from "canvas-confetti";
-import { Flame, Gift, Trophy, Coins, Gem, CheckCircle2 } from "lucide-react";
+import { Flame, Gift, Trophy, Coins, Gem, CheckCircle2, Crown, Soup, Store, CookingPot } from "lucide-react";
 import { DAILY_QUESTS, DailyQuest } from "@/data/shopData";
 import { UserProfile } from "@/lib/store";
 import { playCoinSound, playSuccessSound } from "@/lib/sound";
@@ -16,13 +16,13 @@ export default function QuestsAndBadges({ user, onUpdateUser }: QuestsAndBadgesP
   const getMetricValue = (metric: DailyQuest["metric"]) => {
     switch (metric) {
       case "customersServed":
-        return user.stats.customersServed;
+        return user.stats.customersServed - (user.dailyStart?.customersServed ?? 0);
       case "gamesPlayed":
-        return user.stats.gamesPlayed;
+        return user.stats.gamesPlayed - (user.dailyStart?.gamesPlayed ?? 0);
       case "wordsMastered":
-        return user.masteredWords.length;
+        return user.dailyWords?.length ?? 0;
       case "coinsEarned":
-        return user.stats.coinsEarned;
+        return Math.max(0,user.stats.coinsEarned - (user.dailyStart?.coinsEarned ?? 0));
     }
   };
 
@@ -32,7 +32,7 @@ export default function QuestsAndBadges({ user, onUpdateUser }: QuestsAndBadgesP
 
     playSuccessSound();
     setTimeout(() => playCoinSound(), 120);
-    confetti({ particleCount: 60, spread: 75, origin: { y: 0.6 } });
+    confetti({ disableForReducedMotion: true, particleCount: 60, spread: 75, origin: { y: 0.6 } });
 
     onUpdateUser((prev) => ({
       ...prev,
@@ -43,10 +43,10 @@ export default function QuestsAndBadges({ user, onUpdateUser }: QuestsAndBadgesP
   };
 
   const rivals = [
-    { name: "Tửu Lầu Kim Long", owner: "Sư Phụ Trần", xp: 1420, badge: "🐉" },
-    { name: "Tiệm Dimsum Ngọc Bích", owner: "Tiểu Mai", xp: 890, badge: "🥟" },
-    { name: user.shopName, owner: `${user.displayName} (Bạn)`, xp: user.xp, badge: "🏮", isMe: true },
-    { name: "Xe Bánh Bao Phố Cổ", owner: "A Bảo", xp: 120, badge: "🐼" },
+    { name: "Tửu Lầu Kim Long", owner: "Sư Phụ Trần", xp: 1420, Badge: Crown },
+    { name: "Tiệm Dimsum Ngọc Bích", owner: "Tiểu Mai", xp: 890, Badge: Soup },
+    { name: user.shopName, owner: `${user.displayName} (Bạn)`, xp: user.xp, Badge: Store, isMe: true },
+    { name: "Xe Bánh Bao Phố Cổ", owner: "A Bảo", xp: 120, Badge: CookingPot },
   ].sort((a, b) => b.xp - a.xp);
 
   return (
@@ -57,24 +57,21 @@ export default function QuestsAndBadges({ user, onUpdateUser }: QuestsAndBadgesP
           <div className="bezel-inner p-6 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-orange-500/15 via-amber-500/10 to-transparent">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-orange-500/20 border border-orange-400/40 flex items-center justify-center text-3xl">
-                🔥
+                <Flame size={30} color="#b33219" fill="#ffa92e" />
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-orange-300">
-                  Chuỗi Ngày Chăm Chỉ (Streak)
-                </p>
                 <h3 className="text-2xl font-extrabold text-white">
-                  {user.streak} Ngày Liên Tiếp
+                  {user.streak} ngày liên tiếp
                 </h3>
                 <p className="text-xs text-stone-400">
-                  Đăng nhập và phục vụ khách mỗi ngày để giữ ngọn lửa Phố Tàu!
+                  Vào phố mỗi ngày để giữ chuỗi ngày chơi.
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-black/40 border border-white/10">
               <Flame className="w-4 h-4 text-orange-400" />
               <span className="text-xs font-bold text-amber-200">
-                Combo Kỷ Lục: x{user.stats.bestCombo}
+                Chuỗi đúng dài nhất: x{user.stats.bestCombo}
               </span>
             </div>
           </div>
@@ -155,13 +152,13 @@ export default function QuestsAndBadges({ user, onUpdateUser }: QuestsAndBadgesP
                 <Trophy className="w-5 h-5 text-amber-400" />
                 Bảng Xếp Hạng Phố Tàu
               </h3>
-              <span className="text-[11px] font-semibold text-stone-400">Mùa Giải Tuần</span>
+              <span className="text-[11px] font-semibold text-stone-400">Đối thủ mô phỏng</span>
             </div>
 
             <div className="space-y-3">
               {rivals.map((r, i) => (
                 <div
-                  key={r.name}
+                  key={r.isMe ? "player" : r.owner}
                   className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${
                     r.isMe
                       ? "bg-amber-500/15 border-amber-400/50"
@@ -182,7 +179,7 @@ export default function QuestsAndBadges({ user, onUpdateUser }: QuestsAndBadgesP
                     >
                       {i + 1}
                     </span>
-                    <span className="text-2xl">{r.badge}</span>
+                    <r.Badge size={24} className="text-amber-300" />
                     <div>
                       <p className="font-bold text-sm text-white">{r.name}</p>
                       <p className="text-[11px] text-stone-400">{r.owner}</p>

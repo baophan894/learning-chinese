@@ -22,7 +22,7 @@ export function useCityPresence(read: () => LocalPresence) {
     let busy = false;
     let disposed = false;
     const sync = async () => {
-      if (busy || disposed) return;
+      if (busy || disposed || document.hidden) return;
       busy = true;
       try {
         const response = await fetch("/api/presence", {

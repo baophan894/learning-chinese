@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { shuffled, useGameSeed } from "@/lib/shuffle";
 import confetti from "canvas-confetti";
-import { ArrowLeft, Timer, Coins } from "lucide-react";
-import { HANZI_VOCAB } from "@/data/hanziData";
+import { ArrowLeft, Zap, Timer, Coins } from "lucide-react";
+import { wordsFor, type Level } from "@/data/hanziData";
 import { playClickSound, playCoinSound, playErrorSound, playSuccessSound, speakChinese } from "@/lib/sound";
 
 interface Tile {
@@ -15,12 +16,13 @@ interface Tile {
 }
 
 interface SpeedMatchGameProps {
+  level: Level;
   onExit: () => void;
-  onFinish: (coins: number, xp: number) => void;
+  onFinish: (coins: number, xp: number, combo?: number) => void;
 }
 
-function buildBoard(): Tile[] {
-  const chosen = [...HANZI_VOCAB].sort(() => Math.random() - 0.5).slice(0, 6);
+function buildBoard(level: Level, seed: number): Tile[] {
+  const chosen = shuffled(wordsFor(level),seed).slice(0, 6);
   const tiles: Tile[] = [];
   for (const w of chosen) {
     tiles.push({ uid: `${w.id}-h`, pairId: w.id, label: w.hanzi, type: "hanzi" });
@@ -32,11 +34,12 @@ function buildBoard(): Tile[] {
       type: "meaning",
     });
   }
-  return tiles.sort(() => Math.random() - 0.5);
+  return shuffled(tiles,seed+1);
 }
 
-export default function SpeedMatchGame({ onExit, onFinish }: SpeedMatchGameProps) {
-  const [tiles] = useState<Tile[]>(() => buildBoard());
+export default function SpeedMatchGame({ level, onExit, onFinish }: SpeedMatchGameProps) {
+  const seed = useGameSeed();
+  const [tiles] = useState<Tile[]>(() => buildBoard(level,seed));
   const [selected, setSelected] = useState<Tile | null>(null);
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const [wrongIds, setWrongIds] = useState<string[]>([]);
@@ -74,7 +77,7 @@ export default function SpeedMatchGame({ onExit, onFinish }: SpeedMatchGameProps
       setSelected(null);
       if (nextMatched.length === 6) {
         setDone(true);
-        confetti({ particleCount: 65, spread: 75, origin: { y: 0.6 } });
+        confetti({ disableForReducedMotion: true, particleCount: 65, spread: 75, origin: { y: 0.6 } });
       }
     } else {
       playErrorSound();
@@ -92,7 +95,7 @@ export default function SpeedMatchGame({ onExit, onFinish }: SpeedMatchGameProps
   return (
     <div className="bezel-outer">
       <div className="bezel-inner p-6 space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between">
           <button
             onClick={onExit}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] text-xs font-bold text-stone-200"
@@ -109,7 +112,7 @@ export default function SpeedMatchGame({ onExit, onFinish }: SpeedMatchGameProps
         </div>
 
         {!done ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
             {tiles.map((tile) => {
               const isMatched = matchedIds.includes(tile.pairId);
               const isSelected = selected?.uid === tile.uid;
@@ -120,7 +123,7 @@ export default function SpeedMatchGame({ onExit, onFinish }: SpeedMatchGameProps
                   key={tile.uid}
                   disabled={isMatched}
                   onClick={() => handleTap(tile)}
-                  className={`min-h-[96px] p-3 rounded-2xl border flex flex-col items-center justify-center text-center transition-all duration-200 ${
+                  className={`min-h-[72px] sm:min-h-[96px] p-1 sm:p-3 rounded-2xl border flex flex-col items-center justify-center text-center transition-all duration-200 ${
                     isMatched
                       ? "bg-emerald-500/10 border-emerald-400/20 opacity-25 scale-95"
                       : isWrong
@@ -148,7 +151,7 @@ export default function SpeedMatchGame({ onExit, onFinish }: SpeedMatchGameProps
           </div>
         ) : (
           <div className="py-10 text-center space-y-4">
-            <div className="text-5xl">⚡</div>
+            <Zap className="mx-auto text-amber-300" size={44} />
             <h3 className="text-2xl font-extrabold text-white">
               Hoàn Thành Trong {seconds} Giây!
             </h3>

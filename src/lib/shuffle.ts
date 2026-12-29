@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // A seeded shuffle keeps React renders repeatable for the same game round.
 export function shuffled<T>(items: readonly T[], seed: number): T[] {
@@ -15,11 +15,8 @@ export function shuffled<T>(items: readonly T[], seed: number): T[] {
 }
 
 export function useGameSeed() {
-  const [seed, setSeed] = useState(1);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setSeed(crypto.getRandomValues(new Uint32Array(1))[0]));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  // Only mounted inside a client-side game, never in the prerendered title screen.
+  const [seed] = useState(() => crypto.getRandomValues(new Uint32Array(1))[0]);
   return seed;
 }
 

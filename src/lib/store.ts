@@ -11,6 +11,11 @@ export interface UserProfile {
   appearance?: Appearance;
   tutorialComplete?: boolean;
   cityWords?: string[];
+  stock?: Record<string,number>;
+  stockedIds?: string[];
+  reviewed?: string[];
+  dailyStart?: { customersServed: number; gamesPlayed: number; coinsEarned: number };
+  dailyWords?: string[];
   passwordHash: string;
   coins: number;
   gems: number;
@@ -35,7 +40,8 @@ const SESSION_KEY = "photau_current_user_v1";
 const GUEST_KEY = "photau_last_guest_v1";
 
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  const date = new Date();
+  return new Date(date.getTime() - date.getTimezoneOffset()*60000).toISOString().slice(0, 10);
 }
 
 export function createInitialProfile(
@@ -60,6 +66,7 @@ export function createInitialProfile(
     purchasedUpgrades: [],
     masteredWords: ["baozi", "nihao"],
     claimedQuests: [],
+    dailyStart: { customersServed: 0, gamesPlayed: 0, coinsEarned: 120 },
     stats: {
       customersServed: 0,
       gamesPlayed: 0,
@@ -103,20 +110,19 @@ export function getCurrentSessionUser(): UserProfile | null {
   if (!username) return null;
   const accounts = loadAllAccounts();
   const user = accounts[username];
-  if (!user) return null;
+  if (!Object.hasOwn(accounts, username) || !user) return null;
 
-  // Update daily streak if new day
+  return startDay(user);
+}
+
+export function startDay(user: UserProfile): UserProfile {
   const today = todayStr();
-  if (user.lastActiveDate !== today) {
-    const prev = new Date(user.lastActiveDate);
-    const curr = new Date(today);
-    const diffDays = Math.round((curr.getTime() - prev.getTime()) / (1000 * 60 * 60 * 24));
-    user.streak = diffDays === 1 ? user.streak + 1 : 1;
-    user.lastActiveDate = today;
-    user.claimedQuests = [];
-    saveAccount(user);
-  }
-  return user;
+  if (user.lastActiveDate === today) return user;
+  const days = (Date.parse(today)-Date.parse(user.lastActiveDate))/86400000;
+  return {
+    ...user, streak: days === 1 ? user.streak+1 : 1, lastActiveDate: today,
+    claimedQuests: [], dailyStart: { ...user.stats }, dailyWords: [],
+  };
 }
 
 export function loginUser(
@@ -126,7 +132,7 @@ export function loginUser(
   const key = username.trim().toLowerCase();
   const accounts = loadAllAccounts();
   const user = accounts[key];
-  if (!user) {
+  if (!Object.hasOwn(accounts,key) || !user) {
     return { ok: false, error: "Tài khoản chưa tồn tại. Hãy đăng ký hoặc dùng Chơi Thử!" };
   }
   const hash = btoa(unescape(encodeURIComponent(password)));
@@ -205,6 +211,7 @@ export function startNewGame(displayName: string, appearance: Appearance): UserP
   profile.reputation = 0;
   profile.masteredWords = [];
   profile.stats.coinsEarned = 0;
+  profile.dailyStart = { ...profile.stats };
   saveAccount(profile);
   localStorage.setItem(SESSION_KEY, key);
   localStorage.setItem(GUEST_KEY, key);

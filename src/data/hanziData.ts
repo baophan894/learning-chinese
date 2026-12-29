@@ -4,10 +4,10 @@ export interface HanziWord {
   pinyin: string;
   pinyinPlain: string;
   meaning: string;
-  radicals: string;
+  radicals?: string;
   mnemonic: string;
-  category: "food" | "shop" | "greeting" | "numbers";
-  hsk: 1 | 2;
+  category: "food" | "shop" | "greeting" | "numbers" | "daily";
+  hsk: 0 | 1 | 2 | 3; // 0 = từ và cụm từ mở rộng theo chủ đề
   emoji?: string;
 }
 
@@ -17,6 +17,7 @@ export interface SentencePuzzle {
   pinyin: string;
   meaning: string;
   context: string;
+  hsk?: 1 | 2 | 3;
 }
 
 export const HANZI_VOCAB: HanziWord[] = [
@@ -42,7 +43,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "面 (bột mì) + 夂/木 (sợi dài)",
     mnemonic: "Bột mì (面) kéo thành từng sợi dài (条) chính là mì sợi.",
     category: "food",
-    hsk: 1,
+    hsk: 0,
     emoji: "🍜",
   },
   {
@@ -66,7 +67,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "女 (nữ) + 乃 | 艹 (cỏ) + 人 + 木",
     mnemonic: "奶 là sữa, 茶 có bộ Thảo 艹 (lá cây) trên đầu chỉ lá trà — ghép lại thành trà sữa.",
     category: "food",
-    hsk: 1,
+    hsk: 2,
     emoji: "🧋",
   },
   {
@@ -78,7 +79,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "火 (lửa) + 考 | 甲 + 鸟 (chim)",
     mnemonic: "Bộ Hỏa 火 (lửa) để quay nướng, bộ Điểu 鸟 chỉ loài chim/vịt.",
     category: "food",
-    hsk: 2,
+    hsk: 0,
     emoji: "🍗",
   },
   {
@@ -90,7 +91,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "火 (lửa) + 钅(kim loại)",
     mnemonic: "Nồi kim loại (锅 có bộ 钅) đặt trên ngọn lửa (火) sôi sùng sục là món lẩu.",
     category: "food",
-    hsk: 2,
+    hsk: 0,
     emoji: "🍲",
   },
   {
@@ -138,7 +139,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "鱼 (tượng hình con cá)",
     mnemonic: "Đầu cá ở trên, thân vảy ở giữa (田) và đuôi cá ở nét ngang dưới cùng.",
     category: "food",
-    hsk: 1,
+    hsk: 2,
     emoji: "🐟",
   },
   {
@@ -176,13 +177,13 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "又 + 欠 | 辶 (bước đi)",
     mnemonic: "Bước ra (辶) mở rộng tay đón khách đến quán.",
     category: "shop",
-    hsk: 1,
+    hsk: 3,
     emoji: "🏮",
   },
   {
     id: "duoshao",
     hanzi: "多少",
-    pinyin: "duōshǎo",
+    pinyin: "duōshao",
     pinyinPlain: "duoshao",
     meaning: "Bao nhiêu",
     radicals: "夕 + 夕 (nhiều) | 小 (ít)",
@@ -224,7 +225,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "买 (mua) + 单 (hóa đơn)",
     mnemonic: "Khách giơ tay gọi 'Lấy hóa đơn 单 để thanh toán 买'!",
     category: "shop",
-    hsk: 2,
+    hsk: 0,
     emoji: "🧾",
   },
   {
@@ -236,7 +237,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "老 (lâu năm) + 木 (gỗ - bảng hiệu)",
     mnemonic: "Người đứng sau quầy gỗ (板) dày dặn kinh nghiệm (老) là ông chủ.",
     category: "shop",
-    hsk: 2,
+    hsk: 0,
     emoji: "👨‍🍳",
   },
   {
@@ -244,11 +245,11 @@ export const HANZI_VOCAB: HanziWord[] = [
     hanzi: "菜单",
     pinyin: "càidān",
     pinyinPlain: "caidan",
-    meaning: "Thực đơn (Menu)",
+    meaning: "Thực đơn",
     radicals: "艹 (rau/món ăn) + 采 | 单 (tờ giấy)",
     mnemonic: "Tờ giấy 单 liệt kê các món ăn 菜 gọi là thực đơn.",
     category: "shop",
-    hsk: 1,
+    hsk: 3,
     emoji: "📜",
   },
   {
@@ -260,7 +261,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "亻(người) + 宀 (mái nhà)",
     mnemonic: "Giá cả hợp lý dưới mái nhà 宀 khiến người mua 亻 thấy rẻ.",
     category: "shop",
-    hsk: 2,
+    hsk: 1,
     emoji: "🏷️",
   },
   {
@@ -272,7 +273,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "中 + 贝 (vỏ sò - tiền cổ)",
     mnemonic: "Có bộ Bối 贝 (tiền bạc xưa) ở dưới, vật gì nhiều tiền là đắt.",
     category: "shop",
-    hsk: 2,
+    hsk: 1,
     emoji: "💎",
   },
   {
@@ -296,7 +297,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "冫(băng) + 水 (nước)",
     mnemonic: "2 chấm băng 冫 đóng cứng dòng nước 水 thành đá lạnh.",
     category: "shop",
-    hsk: 2,
+    hsk: 3,
     emoji: "🧊",
   },
   {
@@ -308,7 +309,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "辛 (cay/vất vả) + 束",
     mnemonic: "Bộ Tân 辛 mang nghĩa vị cay nồng.",
     category: "shop",
-    hsk: 2,
+    hsk: 0,
     emoji: "🌶️",
   },
 
@@ -316,7 +317,7 @@ export const HANZI_VOCAB: HanziWord[] = [
   {
     id: "nihao",
     hanzi: "你好",
-    pinyin: "nǐhǎo",
+    pinyin: "nǐ hǎo",
     pinyinPlain: "nihao",
     meaning: "Xin chào",
     radicals: "亻(người) + 女 (mẹ) + 子 (con)",
@@ -396,7 +397,7 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "一 (một) + 木 (gỗ) + 不",
     mnemonic: "Xưa cốc chén làm bằng gỗ nên chữ 杯 có bộ Mộc 木.",
     category: "numbers",
-    hsk: 1,
+    hsk: 0,
     emoji: "🥤",
   },
   {
@@ -408,19 +409,19 @@ export const HANZI_VOCAB: HanziWord[] = [
     radicals: "一 (một) + 石 (đá/gốm)",
     mnemonic: "Bát ăn cơm làm bằng sứ/đá nên chữ 碗 có bộ Thạch 石.",
     category: "numbers",
-    hsk: 2,
+    hsk: 0,
     emoji: "🥣",
   },
   {
     id: "liangge",
     hanzi: "两个",
-    pinyin: "liǎng gè",
+    pinyin: "liǎng ge",
     pinyinPlain: "liangge",
     meaning: "Hai cái",
     radicals: "两 (hai) + 个 (cái)",
     mnemonic: "Dùng 两 khi đếm số lượng 2 cái (không dùng 二个).",
     category: "numbers",
-    hsk: 1,
+    hsk: 0,
     emoji: "✌️",
   },
   {
@@ -430,11 +431,86 @@ export const HANZI_VOCAB: HanziWord[] = [
     pinyinPlain: "shikuai",
     meaning: "Mười tệ (10 đồng)",
     radicals: "十 (mười) + 土 (đất/đồng)",
-    mnemonic: "Trong khẩu ngữ, 块 (khoai) dùng để chỉ đơn vị tiền tệ (Nhân dân tệ).",
+    mnemonic: "Trong khẩu ngữ, 块 (kuài) dùng để chỉ đơn vị tiền tệ (Nhân dân tệ).",
     category: "numbers",
-    hsk: 1,
+    hsk: 0,
     emoji: "💵",
   },
+  { id: "pingguo", hanzi: "苹果", pinyin: "píngguǒ", pinyinPlain: "pingguo", meaning: "Táo", category: "food", hsk: 1, mnemonic: "苹果树 là cây táo." },
+  { id: "shuiguo", hanzi: "水果", pinyin: "shuǐguǒ", pinyinPlain: "shuiguo", meaning: "Trái cây", category: "food", hsk: 1, mnemonic: "Trong 水果 có chữ 果 nghĩa là quả." },
+  { id: "mianbao", hanzi: "面包", pinyin: "miànbāo", pinyinPlain: "mianbao", meaning: "Bánh mì", category: "food", hsk: 1, mnemonic: "Phân biệt 面包 với 包子 (bánh bao)." },
+  { id: "chi", hanzi: "吃", pinyin: "chī", pinyinPlain: "chi", meaning: "Ăn", category: "food", hsk: 1, mnemonic: "吃饭 dùng khi nói đến việc ăn cơm." },
+  { id: "he", hanzi: "喝", pinyin: "hē", pinyinPlain: "he", meaning: "Uống", category: "food", hsk: 1, mnemonic: "喝水 là uống nước." },
+  { id: "mai", hanzi: "买", pinyin: "mǎi", pinyinPlain: "mai", meaning: "Mua", category: "shop", hsk: 1, mnemonic: "Nhớ thanh ba trong 买, đối chiếu 卖 (bán)." },
+  { id: "sell", hanzi: "卖", pinyin: "mài", pinyinPlain: "mai", meaning: "Bán", category: "shop", hsk: 1, mnemonic: "卖 có thêm 十 ở phía trên so với 买." },
+  { id: "shangdian", hanzi: "商店", pinyin: "shāngdiàn", pinyinPlain: "shangdian", meaning: "Cửa hàng", category: "shop", hsk: 1, mnemonic: "店 thường đứng cuối tên các loại cửa tiệm." },
+  { id: "chaoshi", hanzi: "超市", pinyin: "chāoshì", pinyinPlain: "chaoshi", meaning: "Siêu thị", category: "shop", hsk: 1, mnemonic: "去超市 là đi siêu thị." },
+  { id: "yifu", hanzi: "衣服", pinyin: "yīfu", pinyinPlain: "yifu", meaning: "Quần áo", category: "shop", hsk: 1, mnemonic: "买衣服 là mua quần áo." },
+  { id: "shudian", hanzi: "书店", pinyin: "shūdiàn", pinyinPlain: "shudian", meaning: "Hiệu sách", category: "shop", hsk: 1, mnemonic: "书 là sách, 店 là tiệm." },
+  { id: "shu", hanzi: "书", pinyin: "shū", pinyinPlain: "shu", meaning: "Sách", category: "shop", hsk: 1, mnemonic: "一本书 là một quyển sách." },
+  { id: "pengyou", hanzi: "朋友", pinyin: "péngyou", pinyinPlain: "pengyou", meaning: "Bạn bè", category: "daily", hsk: 1, mnemonic: "好朋友 là bạn thân." },
+  { id: "laoshi", hanzi: "老师", pinyin: "lǎoshī", pinyinPlain: "laoshi", meaning: "Giáo viên", category: "daily", hsk: 1, mnemonic: "Đặt họ trước 老师 khi gọi thầy cô." },
+  { id: "xuesheng", hanzi: "学生", pinyin: "xuéshēng", pinyinPlain: "xuesheng", meaning: "Học sinh", category: "daily", hsk: 1, mnemonic: "学生 là người đang học." },
+  { id: "xuexi", hanzi: "学习", pinyin: "xuéxí", pinyinPlain: "xuexi", meaning: "Học tập", category: "daily", hsk: 1, mnemonic: "学习汉语 là học tiếng Trung." },
+  { id: "jintian", hanzi: "今天", pinyin: "jīntiān", pinyinPlain: "jintian", meaning: "Hôm nay", category: "daily", hsk: 1, mnemonic: "So sánh 今天 với 明天 (ngày mai)." },
+  { id: "mingtian", hanzi: "明天", pinyin: "míngtiān", pinyinPlain: "mingtian", meaning: "Ngày mai", category: "daily", hsk: 1, mnemonic: "明天见 là hẹn gặp ngày mai." },
+  { id: "zuotian", hanzi: "昨天", pinyin: "zuótiān", pinyinPlain: "zuotian", meaning: "Hôm qua", category: "daily", hsk: 1, mnemonic: "昨 trong 昨天 chỉ ngày trước hôm nay." },
+  { id: "duibuqi", hanzi: "对不起", pinyin: "duìbuqǐ", pinyinPlain: "duibuqi", meaning: "Xin lỗi", category: "daily", hsk: 1, mnemonic: "Có thể đáp lại bằng 没关系." },
+  { id: "meiguanxi", hanzi: "没关系", pinyin: "méi guānxi", pinyinPlain: "meiguanxi", meaning: "Không sao", category: "daily", hsk: 1, mnemonic: "Dùng để đáp lại lời xin lỗi." },
+  { id: "mingzi", hanzi: "名字", pinyin: "míngzi", pinyinPlain: "mingzi", meaning: "Tên", category: "daily", hsk: 1, mnemonic: "你叫什么名字？ là Bạn tên gì?" },
+  { id: "yiyuan", hanzi: "医院", pinyin: "yīyuàn", pinyinPlain: "yiyuan", meaning: "Bệnh viện", category: "daily", hsk: 1, mnemonic: "去医院 là đi bệnh viện." },
+  { id: "yisheng", hanzi: "医生", pinyin: "yīshēng", pinyinPlain: "yisheng", meaning: "Bác sĩ", category: "daily", hsk: 1, mnemonic: "看医生 là đi khám bác sĩ." },
+  { id: "kafei", hanzi: "咖啡", pinyin: "kāfēi", pinyinPlain: "kafei", meaning: "Cà phê", category: "food", hsk: 2, mnemonic: "一杯咖啡 là một ly cà phê." },
+  { id: "hongcha", hanzi: "红茶", pinyin: "hóngchá", pinyinPlain: "hongcha", meaning: "Hồng trà", category: "food", hsk: 2, mnemonic: "红 là đỏ, chỉ màu nước trà." },
+  { id: "hongse", hanzi: "红色", pinyin: "hóngsè", pinyinPlain: "hongse", meaning: "Màu đỏ", category: "shop", hsk: 2, mnemonic: "红色的包 là chiếc túi màu đỏ." },
+  { id: "baise", hanzi: "白色", pinyin: "báisè", pinyinPlain: "baise", meaning: "Màu trắng", category: "shop", hsk: 2, mnemonic: "白色的衣服 là quần áo màu trắng." },
+  { id: "yanse", hanzi: "颜色", pinyin: "yánsè", pinyinPlain: "yanse", meaning: "Màu sắc", category: "shop", hsk: 2, mnemonic: "什么颜色 dùng để hỏi màu gì." },
+  { id: "shoubiao", hanzi: "手表", pinyin: "shǒubiǎo", pinyinPlain: "shoubiao", meaning: "Đồng hồ đeo tay", category: "shop", hsk: 2, mnemonic: "手 là tay, 表 là đồng hồ." },
+  { id: "kuzi", hanzi: "裤子", pinyin: "kùzi", pinyinPlain: "kuzi", meaning: "Quần", category: "shop", hsk: 2, mnemonic: "一条裤子 là một chiếc quần." },
+  { id: "shubao", hanzi: "书包", pinyin: "shūbāo", pinyinPlain: "shubao", meaning: "Cặp sách", category: "shop", hsk: 2, mnemonic: "书 là sách, 包 là túi." },
+  { id: "kaoshi", hanzi: "考试", pinyin: "kǎoshì", pinyinPlain: "kaoshi", meaning: "Kỳ thi", category: "daily", hsk: 2, mnemonic: "汉语考试 là kỳ thi tiếng Trung." },
+  { id: "bangmang", hanzi: "帮忙", pinyin: "bāngmáng", pinyinPlain: "bangmang", meaning: "Giúp một tay", category: "daily", hsk: 2, mnemonic: "请帮忙 là xin hãy giúp một tay." },
+  { id: "xiwang", hanzi: "希望", pinyin: "xīwàng", pinyinPlain: "xiwang", meaning: "Hy vọng", category: "daily", hsk: 2, mnemonic: "我希望… là Tôi hy vọng…" },
+  { id: "gaosu", hanzi: "告诉", pinyin: "gàosu", pinyinPlain: "gaosu", meaning: "Nói cho biết", category: "daily", hsk: 2, mnemonic: "告诉我 là nói cho tôi biết." },
+  { id: "ditie", hanzi: "地铁", pinyin: "dìtiě", pinyinPlain: "ditie", meaning: "Tàu điện ngầm", category: "daily", hsk: 2, mnemonic: "坐地铁 là đi tàu điện ngầm." },
+  { id: "jichang", hanzi: "机场", pinyin: "jīchǎng", pinyinPlain: "jichang", meaning: "Sân bay", category: "daily", hsk: 2, mnemonic: "去机场 là đi ra sân bay." },
+  { id: "menpiao", hanzi: "门票", pinyin: "ménpiào", pinyinPlain: "menpiao", meaning: "Vé vào cửa", category: "daily", hsk: 2, mnemonic: "买门票 là mua vé vào cửa." },
+  { id: "youbian", hanzi: "右边", pinyin: "yòubian", pinyinPlain: "youbian", meaning: "Bên phải", category: "daily", hsk: 2, mnemonic: "右 có chữ 口 ở dưới." },
+  { id: "zuobian", hanzi: "左边", pinyin: "zuǒbian", pinyinPlain: "zuobian", meaning: "Bên trái", category: "daily", hsk: 2, mnemonic: "左 có chữ 工 ở dưới." },
+  { id: "shengri", hanzi: "生日", pinyin: "shēngrì", pinyinPlain: "shengri", meaning: "Sinh nhật", category: "daily", hsk: 2, mnemonic: "生日快乐 là chúc mừng sinh nhật." },
+  { id: "yundong", hanzi: "运动", pinyin: "yùndòng", pinyinPlain: "yundong", meaning: "Vận động", category: "daily", hsk: 2, mnemonic: "做运动 là tập thể dục." },
+  { id: "zhunbei", hanzi: "准备", pinyin: "zhǔnbèi", pinyinPlain: "zhunbei", meaning: "Chuẩn bị", category: "daily", hsk: 2, mnemonic: "准备好了 là đã chuẩn bị xong." },
+  { id: "pao", hanzi: "跑", pinyin: "pǎo", pinyinPlain: "pao", meaning: "Chạy", category: "daily", hsk: 2, mnemonic: "跑步 là chạy bộ." },
+  { id: "xigua", hanzi: "西瓜", pinyin: "xīguā", pinyinPlain: "xigua", meaning: "Dưa hấu", category: "food", hsk: 3, mnemonic: "瓜 chỉ nhóm quả họ bầu bí." },
+  { id: "xiangjiao", hanzi: "香蕉", pinyin: "xiāngjiāo", pinyinPlain: "xiangjiao", meaning: "Chuối", category: "food", hsk: 3, mnemonic: "香 gợi nhớ mùi thơm của chuối." },
+  { id: "dangao", hanzi: "蛋糕", pinyin: "dàngāo", pinyinPlain: "dangao", meaning: "Bánh kem", category: "food", hsk: 3, mnemonic: "生日蛋糕 là bánh sinh nhật." },
+  { id: "yinliao", hanzi: "饮料", pinyin: "yǐnliào", pinyinPlain: "yinliao", meaning: "Đồ uống", category: "food", hsk: 3, mnemonic: "冷饮料 là đồ uống lạnh." },
+  { id: "kuaizi", hanzi: "筷子", pinyin: "kuàizi", pinyinPlain: "kuaizi", meaning: "Đũa", category: "food", hsk: 3, mnemonic: "一双筷子 là một đôi đũa." },
+  { id: "wan", hanzi: "碗", pinyin: "wǎn", pinyinPlain: "wan", meaning: "Bát", category: "food", hsk: 3, mnemonic: "一碗米饭 là một bát cơm." },
+  { id: "panzi", hanzi: "盘子", pinyin: "pánzi", pinyinPlain: "panzi", meaning: "Đĩa", category: "food", hsk: 3, mnemonic: "盘子 là vật đựng thức ăn, thường dẹt." },
+  { id: "tian", hanzi: "甜", pinyin: "tián", pinyinPlain: "tian", meaning: "Ngọt", category: "food", hsk: 3, mnemonic: "很甜 là rất ngọt." },
+  { id: "xinxian", hanzi: "新鲜", pinyin: "xīnxiān", pinyinPlain: "xinxian", meaning: "Tươi", category: "food", hsk: 3, mnemonic: "新鲜的水果 là trái cây tươi." },
+  { id: "qunzi", hanzi: "裙子", pinyin: "qúnzi", pinyinPlain: "qunzi", meaning: "Váy", category: "shop", hsk: 3, mnemonic: "一条裙子 là một chiếc váy." },
+  { id: "keren", hanzi: "客人", pinyin: "kèrén", pinyinPlain: "keren", meaning: "Khách", category: "shop", hsk: 3, mnemonic: "客人来了 là khách đến rồi." },
+  { id: "liwu", hanzi: "礼物", pinyin: "lǐwù", pinyinPlain: "liwu", meaning: "Quà tặng", category: "shop", hsk: 3, mnemonic: "送礼物 là tặng quà." },
+  { id: "yigong", hanzi: "一共", pinyin: "yígòng", pinyinPlain: "yigong", meaning: "Tổng cộng", category: "shop", hsk: 3, mnemonic: "Dùng 一共 khi cộng tiền nhiều món." },
+  { id: "xuanze", hanzi: "选择", pinyin: "xuǎnzé", pinyinPlain: "xuanze", meaning: "Lựa chọn", category: "shop", hsk: 3, mnemonic: "选择 dùng cho cả việc chọn và sự lựa chọn." },
+  { id: "xuyao", hanzi: "需要", pinyin: "xūyào", pinyinPlain: "xuyao", meaning: "Cần", category: "shop", hsk: 3, mnemonic: "需要帮助 là cần giúp đỡ." },
+  { id: "fangbian", hanzi: "方便", pinyin: "fāngbiàn", pinyinPlain: "fangbian", meaning: "Thuận tiện", category: "shop", hsk: 3, mnemonic: "很方便 là rất tiện." },
+  { id: "tushuguan", hanzi: "图书馆", pinyin: "túshūguǎn", pinyinPlain: "tushuguan", meaning: "Thư viện", category: "daily", hsk: 3, mnemonic: "图书 là sách, 馆 chỉ một cơ sở." },
+  { id: "ditu", hanzi: "地图", pinyin: "dìtú", pinyinPlain: "ditu", meaning: "Bản đồ", category: "daily", hsk: 3, mnemonic: "看地图 là xem bản đồ." },
+  { id: "zhaopian", hanzi: "照片", pinyin: "zhàopiàn", pinyinPlain: "zhaopian", meaning: "Ảnh chụp", category: "daily", hsk: 3, mnemonic: "一张照片 là một bức ảnh." },
+  { id: "yinhang", hanzi: "银行", pinyin: "yínháng", pinyinPlain: "yinhang", meaning: "Ngân hàng", category: "daily", hsk: 3, mnemonic: "行 trong 银行 đọc là háng." },
+  { id: "fuxi", hanzi: "复习", pinyin: "fùxí", pinyinPlain: "fuxi", meaning: "Ôn tập", category: "daily", hsk: 3, mnemonic: "复习汉语 là ôn tiếng Trung." },
+  { id: "lianxi", hanzi: "练习", pinyin: "liànxí", pinyinPlain: "lianxi", meaning: "Luyện tập", category: "daily", hsk: 3, mnemonic: "练习写字 là luyện viết chữ." },
+  { id: "jie", hanzi: "街", pinyin: "jiē", pinyinPlain: "jie", meaning: "Phố", category: "shop", hsk: 3, mnemonic: "这条街 là con phố này." },
+  { id: "chengzi", hanzi: "橙子", pinyin: "chéngzi", pinyinPlain: "chengzi", meaning: "Cam", category: "shop", hsk: 0, mnemonic: "橙色 là màu cam." },
+  { id: "miantiao", hanzi: "牛肉面", pinyin: "niúròu miàn", pinyinPlain: "niuroumian", meaning: "Mì bò", category: "shop", hsk: 0, mnemonic: "牛肉 là thịt bò, 面 là mì." },
+  { id: "niurou", hanzi: "牛肉", pinyin: "niúròu", pinyinPlain: "niurou", meaning: "Thịt bò", category: "shop", hsk: 0, mnemonic: "牛 là bò, 肉 là thịt." },
+  { id: "tang", hanzi: "汤", pinyin: "tāng", pinyinPlain: "tang", meaning: "Canh", category: "shop", hsk: 0, mnemonic: "喝汤 là ăn canh." },
+  { id: "maozi", hanzi: "帽子", pinyin: "màozi", pinyinPlain: "maozi", meaning: "Mũ", category: "shop", hsk: 0, mnemonic: "戴帽子 là đội mũ." },
+  { id: "denglong", hanzi: "灯笼", pinyin: "dēnglong", pinyinPlain: "denglong", meaning: "Đèn lồng", category: "shop", hsk: 0, mnemonic: "红灯笼 là đèn lồng đỏ." },
+  { id: "guang", hanzi: "光", pinyin: "guāng", pinyinPlain: "guang", meaning: "Ánh sáng", category: "shop", hsk: 0, mnemonic: "阳光 là ánh nắng." },
 ];
 
 export const SENTENCE_PUZZLES: SentencePuzzle[] = [
@@ -460,13 +536,6 @@ export const SENTENCE_PUZZLES: SentencePuzzle[] = [
     context: "Khách gọi món chính",
   },
   {
-    id: "s4",
-    hanziTokens: ["这", "个", "包子", "多少", "钱"],
-    pinyin: "Zhège bāozi duōshao qián",
-    meaning: "Cái bánh bao này bao nhiêu tiền?",
-    context: "Khách hỏi giá món ăn",
-  },
-  {
     id: "s5",
     hanziTokens: ["一共", "二十", "块", "钱", "谢谢"],
     pinyin: "Yígòng èrshí kuài qián xièxie",
@@ -482,8 +551,8 @@ export const SENTENCE_PUZZLES: SentencePuzzle[] = [
   },
   {
     id: "s7",
-    hanziTokens: ["老板", "这个", "烤鸭", "太", "好吃了"],
-    pinyin: "Lǎobǎn zhège kǎoyā tài hǎochī le",
+    hanziTokens: ["老板", "这只", "烤鸭", "太", "好吃了"],
+    pinyin: "Lǎobǎn zhè zhī kǎoyā tài hǎochī le",
     meaning: "Ông chủ ơi, món vịt quay này ngon quá!",
     context: "Khách khen ngợi món ăn của quán",
   },
@@ -494,4 +563,26 @@ export const SENTENCE_PUZZLES: SentencePuzzle[] = [
     meaning: "Làm ơn cho tôi một ly trà nóng",
     context: "Khách gọi đồ uống nóng",
   },
+
+  { id: "a1", hsk: 1, hanziTokens: ["我", "想", "喝", "水"], pinyin: "Wǒ xiǎng hē shuǐ.", meaning: "Tôi muốn uống nước.", context: "Gọi đồ uống" },
+  { id: "a2", hsk: 1, hanziTokens: ["你", "喜欢", "吃", "苹果", "吗"], pinyin: "Nǐ xǐhuan chī píngguǒ ma?", meaning: "Bạn thích ăn táo không?", context: "Hỏi sở thích" },
+  { id: "a3", hsk: 1, hanziTokens: ["她", "是", "我的", "老师"], pinyin: "Tā shì wǒ de lǎoshī.", meaning: "Cô ấy là giáo viên của tôi.", context: "Giới thiệu" },
+  { id: "a4", hsk: 1, hanziTokens: ["这个", "包子", "多少", "钱"], pinyin: "Zhège bāozi duōshao qián?", meaning: "Cái bánh bao này bao nhiêu tiền?", context: "Hỏi giá" },
+  { id: "a5", hsk: 1, hanziTokens: ["我", "要", "买", "衣服"], pinyin: "Wǒ yào mǎi yīfu.", meaning: "Tôi muốn mua quần áo.", context: "Mua sắm" },
+  { id: "b1", hsk: 2, hanziTokens: ["你", "想", "喝", "咖啡", "还是", "红茶"], pinyin: "Nǐ xiǎng hē kāfēi háishi hóngchá?", meaning: "Bạn muốn uống cà phê hay hồng trà?", context: "Hỏi lựa chọn, cà phê đứng trước" },
+  { id: "b2", hsk: 2, hanziTokens: ["书店", "在", "学校的", "右边"], pinyin: "Shūdiàn zài xuéxiào de yòubian.", meaning: "Hiệu sách ở bên phải trường học.", context: "Chỉ đường" },
+  { id: "b3", hsk: 2, hanziTokens: ["这条", "裤子", "比", "那条", "贵"], pinyin: "Zhè tiáo kùzi bǐ nà tiáo guì.", meaning: "Chiếc quần này đắt hơn chiếc kia.", context: "So sánh giá" },
+  { id: "b4", hsk: 2, hanziTokens: ["你的", "书包", "是", "什么", "颜色"], pinyin: "Nǐ de shūbāo shì shénme yánsè?", meaning: "Cặp sách của bạn màu gì?", context: "Miêu tả đồ vật" },
+  { id: "b5", hsk: 2, hanziTokens: ["我", "坐", "地铁", "去", "机场"], pinyin: "Wǒ zuò dìtiě qù jīchǎng.", meaning: "Tôi đi tàu điện ngầm ra sân bay.", context: "Đi lại" },
+  { id: "c1", hsk: 3, hanziTokens: ["请", "给", "我", "一双", "筷子"], pinyin: "Qǐng gěi wǒ yì shuāng kuàizi.", meaning: "Làm ơn cho tôi một đôi đũa.", context: "Tại quán ăn" },
+  { id: "c2", hsk: 3, hanziTokens: ["这里的", "水果", "非常", "新鲜"], pinyin: "Zhèlǐ de shuǐguǒ fēicháng xīnxiān.", meaning: "Trái cây ở đây rất tươi.", context: "Nhận xét" },
+  { id: "c3", hsk: 3, hanziTokens: ["我", "需要", "一张", "地图"], pinyin: "Wǒ xūyào yì zhāng dìtú.", meaning: "Tôi cần một tấm bản đồ.", context: "Du lịch" },
+  { id: "c4", hsk: 3, hanziTokens: ["她", "正", "在图书馆", "复习"], pinyin: "Tā zhèng zài túshūguǎn fùxí.", meaning: "Cô ấy đang ôn bài ở thư viện.", context: "Học tập" },
+  { id: "c5", hsk: 3, hanziTokens: ["这些", "饮料", "一共", "多少", "钱"], pinyin: "Zhèxiē yǐnliào yígòng duōshao qián?", meaning: "Những đồ uống này tổng cộng bao nhiêu tiền?", context: "Tính tiền" },
 ];
+
+export type Level = "all" | 1 | 2 | 3;
+
+export function wordsFor(level: Level) {
+  return level === "all" ? HANZI_VOCAB : HANZI_VOCAB.filter(w => w.hsk === level);
+}

@@ -1,198 +1,150 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Sparkles, Trophy, LogOut, ArrowLeft, Settings, BookOpen, HelpCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { Trophy, LogOut, ArrowLeft, Settings, BookOpen, HelpCircle, Map, Store, Gamepad2, ShoppingBasket, TrendingUp, Flame, Star, X } from "lucide-react";
 import GameWelcome, { SoundButton } from "@/components/GameWelcome";
 import StreetGuide from "@/components/StreetGuide";
-import CityShopActivity, { isSpecialShop } from "@/components/CityShopActivity";
-import { HOME_X, type Point } from "@/lib/city-map";
-import ChinatownStreet2D, { BuildingId } from "@/components/ChinatownStreet2D";
-import ShopInterior2D from "@/components/ShopInterior2D";
-import WholesaleMarket2D from "@/components/WholesaleMarket2D";
-import ShopUpgradePanel from "@/components/ShopUpgradePanel";
-import GamesHub from "@/components/games/GamesHub";
-import FlashcardsSRS from "@/components/FlashcardsSRS";
-import QuestsAndBadges from "@/components/QuestsAndBadges";
-import { getCurrentSessionUser, logoutUser, saveAccount, UserProfile } from "@/lib/store";
+import { CITY_SHOPS, HOME_X, type CityShopId, type Point } from "@/lib/city-map";
+import { getCurrentSessionUser, startDay, logoutUser, saveAccount, type UserProfile } from "@/lib/store";
 import { playClickSound } from "@/lib/sound";
+import { Storefront } from "@/components/assets/StreetIllustrations";
 
-type SceneId = "street" | BuildingId | "upgrades" | "quests";
+const loading = () => <div className="loading" role="status">Đang mở cửa…</div>;
+const Street = dynamic(() => import("@/components/ChinatownStreet2D"), { loading });
+const Lesson = dynamic(() => import("@/components/CityShopActivity"), { loading });
+const Shop = dynamic(() => import("@/components/ShopInterior2D"), { loading });
+const Market = dynamic(() => import("@/components/WholesaleMarket2D"), { loading });
+const Upgrades = dynamic(() => import("@/components/ShopUpgradePanel"), { loading });
+const Games = dynamic(() => import("@/components/games/GamesHub"), { loading });
+const Library = dynamic(() => import("@/components/FlashcardsSRS"), { loading });
+const Quests = dynamic(() => import("@/components/QuestsAndBadges"), { loading });
+
+const rooms = { tea_games: Games, library: Library, upgrades: Upgrades, quests: Quests };
+type Scene = "street" | CityShopId | keyof typeof rooms;
+const shortcuts = [
+  ["my_shop", "Tiệm", Store], ["wholesale", "Chợ sỉ", ShoppingBasket],
+  ["tea_games", "Luyện HSK", Gamepad2], ["library", "Sổ từ", BookOpen],
+] as const;
+const home = { x: HOME_X, y: 680 };
 
 export default function HomePage() {
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [hydrated, setHydrated] = useState(false);
-  const [scene, setScene] = useState<SceneId>("street");
-  const [streetPoint, setStreetPoint] = useState<Point>({ x: HOME_X, y: 680 });
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [guideStep, setGuideStep] = useState<number | null>(null);
+  const [scene, setScene] = useState<Scene>("street");
+  const [point, setPoint] = useState<Point>(home);
+  const [panel, setPanel] = useState<"menu" | "map" | null>(null);
+  const [step, setStep] = useState<number | null>(null);
+  const popup = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setUser(getCurrentSessionUser());
-      setHydrated(true);
+      const session = getCurrentSessionUser();
+      if (session?.tutorialComplete === false) setStep(0);
+      setUser(session);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  const updateUser = (updater: (prev: UserProfile) => UserProfile) => {
-    setUser((prev) => {
-      if (!prev) return prev;
-      const next = updater(prev);
-      saveAccount(next);
-      return next;
-    });
-  };
+  useEffect(() => {
+    if (user) saveAccount(user);
+  }, [user]);
 
-  const handleLogout = () => {
+  useEffect(() => {
+    if (panel) popup.current?.showModal();
+    else popup.current?.close();
+  }, [panel]);
+
+  const username = user?.username;
+  useEffect(() => {
+    if (!username) return;
+    const refreshDay = () => setUser(p => p && startDay(p));
+    const timer = window.setInterval(refreshDay, 60000);
+    window.addEventListener("focus",refreshDay);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus",refreshDay);
+    };
+  }, [username]);
+
+  const go = (next: Scene, position?: Point) => {
     playClickSound();
-    logoutUser();
-    setUser(null);
+    setPanel(null);
+    setScene(next);
+    if (position) setPoint(position);
+    else {
+      const shop = CITY_SHOPS.find(s => s.id === next);
+      if (shop) setPoint({ x: shop.x, y: 670 });
+    }
   };
+  const updateUser = (fn: (previous: UserProfile) => UserProfile) => setUser(prev => prev && fn(prev));
 
-  if (!hydrated) {
-    return (
-      <div className="h-[100dvh] flex items-center justify-center bg-[#FCE7C3] text-[#4A2E22] text-sm font-extrabold">
-        🏮 Đang mở cổng Phố Tàu...
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <GameWelcome onLogin={(u) => {
-      setUser(u);
-      setScene("street");
-      setStreetPoint({ x: HOME_X, y: 680 });
-      if (u.tutorialComplete === false) setGuideStep(0);
-    }} />;
-  }
-
-  const exitToStreet = () => {
-    playClickSound();
+  if (!user) return <GameWelcome onLogin={profile => {
+    setPoint(home);
     setScene("street");
+    setStep(profile.tutorialComplete === false ? 0 : null);
+    setUser(profile);
+  }} />;
+
+  const props = { user, onUpdateUser: updateUser };
+  const Room = scene === "quests" || scene === "upgrades" || scene === "library" || scene === "tea_games" ? rooms[scene] : null;
+  const outside = scene === "street";
+  const closeGuide = () => {
+    setStep(null);
+    updateUser(p => ({ ...p, tutorialComplete: true }));
   };
 
-  return (
-    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#2B1D16]">
+  return <div className={outside ? "game outside" : "game inside"}>
+    <div inert={step !== null}>
       <header className="game-hud">
         <div className="hud-stats">
-          <div className="hud-pill"><span className="hud-icon coin font-hanzi">元</span> ¥{user.coins}</div>
-          <div className="hud-pill font-hanzi">第{user.streak}天</div>
-          <button className="hud-pill" onClick={() => { playClickSound(); setScene("library"); }} title="Mở sổ từ">
-            <span className="hud-icon word font-hanzi">学</span> {user.masteredWords.length} từ
-          </button>
-          <div className="hud-pill"><span className="hud-star">★</span> {(user.reputation / 10 + 3).toFixed(1)}</div>
+          {!outside && <button className="hud-back" aria-label="Ra phố" onClick={() => go("street")}><ArrowLeft size={18}/> Ra phố</button>}
+          <div className="hud-pill"><span className="hud-icon coin">元</span> ¥{user.coins}</div>
+          <div className="hud-pill streak" title="Chuỗi ngày chơi"><Flame size={18} color="#bb3017"/> {user.streak} ngày</div>
+          <button className="hud-pill word-count" onClick={() => go("library")}><BookOpen size={17}/> {user.masteredWords.length} từ</button>
+          <div className="hud-pill rep" title="Uy tín"><Star size={18} fill="#ffbf24"/> {user.reputation}</div>
         </div>
         <div className="hud-actions">
-          {scene !== "street" && <button className="hud-back" onClick={exitToStreet}><ArrowLeft size={16} /> Ra phố</button>}
+          <button className="hud-pill quest-link" aria-label="Nhiệm vụ" onClick={() => go("quests")}><Trophy size={19}/><span>Nhiệm vụ</span></button>
           <SoundButton />
-          <button className="sound-button" aria-label="Cài đặt" aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}><Settings size={22} /></button>
+          <button className="sound-button" aria-label="Cài đặt" onClick={() => setPanel("menu")}><Settings size={22}/></button>
         </div>
-        {menuOpen && <div className="game-menu">
-          <strong>Cài đặt</strong>
-          <button onClick={() => { setScene("upgrades"); setMenuOpen(false); }}><Sparkles size={18} /> Nâng cấp tiệm</button>
-          <button onClick={() => { setScene("quests"); setMenuOpen(false); }}><Trophy size={18} /> Nhiệm vụ</button>
-          <button onClick={() => { setScene("library"); setMenuOpen(false); }}><BookOpen size={18} /> Sổ từ</button>
-          <button onClick={() => { setScene("street"); setGuideStep(0); setMenuOpen(false); }}><HelpCircle size={18} /> Hướng dẫn</button>
-          <button onClick={() => { setMenuOpen(false); handleLogout(); }}><LogOut size={18} /> Đăng xuất</button>
-        </div>}
       </header>
-
-      {/* Active 2D Scene */}
-      {scene === "street" && (
-        <ChinatownStreet2D
-          user={user}
-          initialPoint={streetPoint}
-          paused={guideStep !== null || menuOpen}
-          onOpenUpgrades={() => setScene("upgrades")}
-          onEnterBuilding={(id, x) => {
-            setStreetPoint(x);
-            setScene(id);
-          }}
-        />
-      )}
-
-      {guideStep !== null && <StreetGuide step={guideStep} onNext={() => setGuideStep(s => s === null ? null : s + 1)}
-        onClose={() => { setGuideStep(null); updateUser(p => ({ ...p, tutorialComplete: true })); }} />}
-
-      {isSpecialShop(scene) && <CityShopActivity shopId={scene} user={user} onUpdateUser={updateUser} onExit={exitToStreet} />}
-
-      {scene === "my_shop" && (
-        <div className="h-full overflow-y-auto bg-[#D9B88C] pt-16 pb-16 px-3 sm:px-6">
-          <div className="max-w-6xl mx-auto">
-            <ShopInterior2D
-              user={user}
-              onUpdateUser={updateUser}
-              onOpenUpgrades={() => setScene("upgrades")}
-              onExit={exitToStreet}
-            />
-          </div>
+      {outside ? <>
+        <Street user={user} initialPoint={point} paused={!!panel || step !== null}
+          onOpenUpgrades={() => go("upgrades")} onEnterBuilding={go}/>
+        <nav className="dock" aria-label="Đi nhanh">
+          <button onClick={() => setPanel("map")}><Map/> Bản đồ</button>
+          {shortcuts.map(([id, name, Icon]) => <button key={id} onClick={() => go(id)}><Icon/>{name}</button>)}
+        </nav>
+      </> : <main className="room" tabIndex={0} key={scene}>
+        <div className="room-content">
+          {Room && <Room {...props}/>}
+          {scene === "my_shop" && <Shop {...props} onOpenUpgrades={() => go("upgrades")}/>}
+          {scene === "wholesale" && <Market {...props} onExit={() => go("my_shop")}/>}
+          {(scene === "bakery" || scene === "noodles" || scene === "tailor" || scene === "lanterns") &&
+            <Lesson {...props} shopId={scene}/>}
         </div>
-      )}
-
-      {scene === "wholesale" && (
-        <WholesaleMarket2D user={user} onUpdateUser={updateUser} onExit={exitToStreet} />
-      )}
-
-      {scene === "tea_games" && (
-        <div className="h-full overflow-y-auto bg-[#F3DFB8] pt-16 pb-20 px-4 sm:px-8">
-          <div className="max-w-6xl mx-auto paper-card p-6 bg-[#FFF8EA]">
-            <GamesHub user={user} onUpdateUser={updateUser} />
-          </div>
-          <button
-            onClick={exitToStreet}
-            className="fixed bottom-4 left-4 z-30 ink-btn-mint px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="font-hanzi">出口</span> Ra phố
-          </button>
-        </div>
-      )}
-
-      {scene === "library" && (
-        <div className="h-full overflow-y-auto bg-[#F3DFB8] pt-16 pb-20 px-4 sm:px-8">
-          <div className="max-w-5xl mx-auto paper-card p-6 bg-[#FFF8EA]">
-            <FlashcardsSRS user={user} onUpdateUser={updateUser} />
-          </div>
-          <button
-            onClick={exitToStreet}
-            className="fixed bottom-4 left-4 z-30 ink-btn-mint px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="font-hanzi">出口</span> Ra phố
-          </button>
-        </div>
-      )}
-
-      {scene === "upgrades" && (
-        <div className="h-full overflow-y-auto bg-[#F3DFB8] pt-16 pb-20 px-4 sm:px-8">
-          <div className="max-w-6xl mx-auto paper-card p-6 bg-[#FFF8EA]">
-            <ShopUpgradePanel user={user} onUpdateUser={updateUser} />
-          </div>
-          <button
-            onClick={exitToStreet}
-            className="fixed bottom-4 left-4 z-30 ink-btn-mint px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="font-hanzi">出口</span> Ra phố
-          </button>
-        </div>
-      )}
-
-      {scene === "quests" && (
-        <div className="h-full overflow-y-auto bg-[#F3DFB8] pt-16 pb-20 px-4 sm:px-8">
-          <div className="max-w-6xl mx-auto paper-card p-6 bg-[#FFF8EA]">
-            <QuestsAndBadges user={user} onUpdateUser={updateUser} />
-          </div>
-          <button
-            onClick={exitToStreet}
-            className="fixed bottom-4 left-4 z-30 ink-btn-mint px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="font-hanzi">出口</span> Ra phố
-          </button>
-        </div>
-      )}
+      </main>}
     </div>
-  );
+    {step !== null && <StreetGuide step={step} onNext={() => setStep(step+1)} onClose={closeGuide}/>}
+    <dialog ref={popup} className={panel === "map" ? "town-map" : "settings-panel"} aria-labelledby="popup-title"
+      onCancel={() => setPanel(null)} onClick={e => { if (e.target === e.currentTarget) setPanel(null); }}>
+      {panel && <section>
+        <button className="dialog-close" aria-label="Đóng" onClick={() => setPanel(null)}><X/></button>
+        <h2 id="popup-title">{panel === "map" ? "Bản đồ Phố Tàu" : "Cài đặt"}</h2>
+        {panel === "menu" ? <>
+          <p>{user.displayName} · {user.xp} XP · {user.gems} ngọc</p>
+          <button onClick={() => go("upgrades")}><TrendingUp/> Nâng cấp tiệm</button>
+          <button onClick={() => go("quests")}><Trophy/> Nhiệm vụ</button>
+          <button onClick={() => setPanel("map")}><Map/> Bản đồ</button>
+          <button onClick={() => { go("street"); setStep(0); }}><HelpCircle/> Hướng dẫn</button>
+          <button onClick={() => { go("street"); logoutUser(); setUser(null); }}><LogOut/> Đăng xuất</button>
+        </> : <div className="destinations">
+          {CITY_SHOPS.map(shop => <button key={shop.id} onClick={() => go(shop.id)}>
+            <Storefront shop={shop}/>{shop.title}
+          </button>)}
+        </div>}
+      </section>}
+    </dialog>
+  </div>;
 }

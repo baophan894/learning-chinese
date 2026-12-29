@@ -34,6 +34,7 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
   const [frame, setFrame] = useState<Motion>(() => initialMotion(clampGround(initialPoint)));
   const motion = useRef<Motion>(frame);
   const [viewWidth, setViewWidth] = useState(1280);
+  const [reduceMotion,setReduceMotion] = useState(false);
   const [target, setTarget] = useState<Point | null>(null);
   const [dialogue, setDialogue] = useState<Dialogue | null>(null);
   const [waveUntil, setWaveUntil] = useState(0);
@@ -49,7 +50,11 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
   useEffect(() => { enterRef.current = onEnterBuilding; }, [onEnterBuilding]);
   useEffect(() => {
     blocked.current = paused;
-    if (paused) { keys.current.clear(); destination.current = null; pending.current = null; }
+    if (paused) {
+      keys.current.clear(); destination.current = null; pending.current = null;
+      const id = requestAnimationFrame(() => setTarget(null));
+      return () => cancelAnimationFrame(id);
+    }
   }, [paused]);
   useEffect(() => { dialogRef.current = !!dialogue; }, [dialogue]);
 
@@ -62,11 +67,17 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const resize = () => setViewWidth(Math.max(320, Math.min(2400, el.clientWidth / Math.max(1, el.clientHeight) * 840)));
+    const resize = () => setViewWidth(Math.min(CITY_WIDTH, el.clientWidth / Math.max(1, el.querySelector("svg.city-world")?.clientHeight || el.clientHeight) * 840));
     resize();
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setReduceMotion(media.matches);
+    change();
+    media.addEventListener("change",change);
     const observer = new ResizeObserver(resize);
     observer.observe(el);
-    return () => observer.disconnect();
+    const viewport = el.querySelector("svg.city-world");
+    if (viewport) observer.observe(viewport);
+    return () => { observer.disconnect(); media.removeEventListener("change",change); };
   }, []);
 
   const perform = useCallback((action: Action) => {
@@ -79,6 +90,7 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDialogue(null);
       if (blocked.current || dialogRef.current || (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
       const dir = keyDirection[e.key];
       if (dir) {
@@ -98,37 +110,35 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
     window.addEventListener("blur", blur);
     let raf = 0, last = 0, rendered = 0;
     const tick = (now: number) => {
+      if (blocked.current || dialogRef.current) { last = now; raf = requestAnimationFrame(tick); return; }
       if (!last) { last = now; rendered = now; }
-      if (now-rendered >= 30) {
+      if (now-rendered >= (motion.current.walking || destination.current || keys.current.size ? 15 : 50)) {
         const dt = Math.min(60, now-last);
         last = now; rendered = now;
         const m = motion.current;
         let dx = 0, dy = 0;
-        if (!blocked.current && !dialogRef.current) {
+        {
           const k = keys.current;
           dx = Number(k.has("right")) - Number(k.has("left"));
           dy = Number(k.has("down")) - Number(k.has("up"));
           if (!dx && !dy && destination.current) {
             const dest = destination.current;
             const vx = dest.x-m.point.x, vy = dest.y-m.point.y;
-            const dist = Math.hypot(vx,vy), step = dt*.32;
+            const dist = Math.hypot(vx,vy), step = dt*.48;
             if (dist <= step) {
               m.point = dest; destination.current = null; setTarget(null);
               const action = pending.current; pending.current = null;
               if (action) { m.walking = false; perform(action); }
             } else { dx = vx/dist; dy = vy/dist; }
           }
-        } else {
-          if (destination.current) { destination.current = null; pending.current = null; }
-          setTarget(null);
         }
         const length = Math.hypot(dx,dy);
         m.walking = length > 0;
         if (length) {
-          m.point = clampGround({ x: m.point.x + dx/length*dt*.32, y: m.point.y + dy/length*dt*.32 });
+          m.point = clampGround({ x: m.point.x + dx/length*dt*.48, y: m.point.y + dy/length*dt*.48 });
           m.facing = Math.abs(dx) > Math.abs(dy) ? dx < 0 ? "left" : "right" : dy < 0 ? "up" : "down";
         }
-        m.time = now;
+        m.time += dt;
         // Smooth remote positions between network updates.
         const ids = new Set(peers.current.map(p => p.id));
         for (const id of remotePositions.current.keys()) if (!ids.has(id)) remotePositions.current.delete(id);
@@ -166,18 +176,20 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
     }
   }, [paused, dialogue, perform]);
   const selectActor = (actor: StreetActor) => {
+    if (paused || dialogue) return;
     const p = motion.current.point;
     const dest = clampGround({ x: actor.x + (p.x < actor.x ? -52 : 52), y: actor.y });
     if (Math.hypot(p.x-dest.x,p.y-dest.y) < 65) perform({ type: "actor", actor });
     else go(dest, { type: "actor", actor });
   };
 
-  const npcActors: StreetActor[] = CITY_NPCS.map((n,i) => {
-    const phase = frame.time/4200 + i*1.7;
+  const npcActors: StreetActor[] = CITY_NPCS.filter(n => Math.abs(n.x-frame.point.x) < viewWidth+220).map(n => {
+    const phase = reduceMotion ? 0 : frame.time/4200 + n.x;
     return { id: n.id, name: n.name, x: n.x+Math.sin(phase)*n.range, y: n.y+Math.sin(phase*.7)*8,
-      appearance: n.appearance, facing: Math.cos(phase) < 0 ? "left" : "right", walking: true, kind: n.id === "cat" ? "cat" : "npc" };
+      appearance: n.appearance, facing: Math.cos(phase) < 0 ? "left" : "right", walking: !reduceMotion, kind: n.id === "cat" ? "cat" : "npc" };
   });
-  const remoteActors = frame.remotes;
+  // Keep the local avatar legible when several players spawn at the same door.
+  const remoteActors = frame.remotes.filter(a => Math.hypot(a.x-frame.point.x, a.y-frame.point.y)>70);
   const { current: tier, next } = getShopTier(user.reputation);
   const player: StreetActor = { id: "local-player", name: user.displayName, ...frame.point, appearance,
     facing: frame.facing, walking: frame.walking, kind: "player", waving: waveUntil > 0 };
@@ -206,16 +218,16 @@ export default function ChinatownStreet2D({ user, initialPoint = { x: HOME_X, y:
           <span>W A S D / ↑ ↓ ← → · Chạm đường để đi</span>}
       </div>
     </>}
-    <div className="presence-status"><i className={connection} /> {connection === "online" ? `Phố online · ${remoteActors.length+1} người gần đây` : connection === "connecting" ? "Đang kết nối phố" : "Chơi ngoại tuyến"}</div>
-    <button className="street-progress" onClick={e => { e.stopPropagation(); onOpenUpgrades(); }}>
-      <span><b className="font-hanzi">{tier.hanzi}</b> · Lv.{tier.level} <small>GĐ{tier.level}</small></span>
+    <div className="presence-status"><i className={connection} /> {connection === "online" ? `${frame.remotes.length+1} người trên phố` : connection === "connecting" ? "Đang kết nối phố" : "Chơi ngoại tuyến"}</div>
+    <button title="Uy tín và nâng cấp" className="street-progress" onClick={e => { e.stopPropagation(); onOpenUpgrades(); }}>
+      <span><b className="font-hanzi">{tier.hanzi}</b> <small>Cấp {tier.level}</small></span>
       <span className="rep-track"><i style={{ width: `${next ? Math.min(100,user.reputation/next.minRep*100) : 100}%` }} /></span>
-      <small>Uy tín {user.reputation}/{next?.minRep ?? user.reputation}{next ? ` · lên ${next.hanzi}` : ""}</small>
+      <small>Uy tín {user.reputation}/{next?.minRep ?? user.reputation}{next ? ` · Cấp ${next.level}` : ""}</small>
     </button>
     {dialogue && <div className="street-dialog-shade" onClick={e => e.stopPropagation()}>
       <section className="street-dialog" role="dialog" aria-modal="true" aria-label={dialogue.actor.name}>
-        <button className="dialog-close" aria-label="Đóng" onClick={() => setDialogue(null)}><X size={20} /></button>
-        <p className="eyebrow">{dialogue.actor.kind === "remote" ? "NGƯỜI CHƠI" : "CƯ DÂN PHỐ TÀU"}</p>
+        <button autoFocus className="dialog-close" aria-label="Đóng" onClick={() => setDialogue(null)}><X size={20} /></button>
+        <p className="lesson-count">{dialogue.actor.kind === "remote" ? "NGƯỜI CHƠI" : "CƯ DÂN PHỐ TÀU"}</p>
         <h2>{dialogue.actor.name}</h2>
         <p className="dialog-hanzi font-hanzi">{dialogue.line}</p><p>{dialogue.pinyin} · {dialogue.meaning}</p>
         <div className="dialog-actions"><button className="game-button secondary" onClick={() => speakChinese(dialogue.line)}><Volume2 size={16} /> Nghe</button>

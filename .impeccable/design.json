@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T10:47:30.862Z",
+  "title": "Design System: Phố Tàu Làm Giàu",
+  "extensions": {
+    "colorMeta": {
+      "jade": {
+        "role": "primary",
+        "displayName": "Xanh ngọc",
+        "tonalRamp": [
+          "oklch(15% 0.0386 178.24)",
+          "oklch(26% 0.0620 178.24)",
+          "oklch(38% 0.0791 178.24)",
+          "oklch(49% 0.0850 178.24)",
+          "oklch(61% 0.0800 178.24)",
+          "oklch(72% 0.0655 178.24)",
+          "oklch(84% 0.0410 178.24)",
+          "oklch(95% 0.0133 178.24)"
+        ]
+      },
+      "cinnabar": {
+        "role": "secondary",
+        "displayName": "Đỏ son",
+        "tonalRamp": [
+          "oklch(15% 0.0741 30.77)",
+          "oklch(26% 0.1189 30.77)",
+          "oklch(38% 0.1517 30.77)",
+          "oklch(49% 0.1630 30.77)",
+          "oklch(61% 0.1535 30.77)",
+          "oklch(72% 0.1257 30.77)",
+          "oklch(84% 0.0786 30.77)",
+          "oklch(95% 0.0255 30.77)"
+        ]
+      },
+      "honey": {
+        "role": "tertiary",
+        "displayName": "Vàng mật",
+        "tonalRamp": [
+          "oklch(15% 0.0541 91.13)",
+          "oklch(26% 0.0868 91.13)",
+          "oklch(38% 0.1107 91.13)",
+          "oklch(49% 0.1190 91.13)",
+          "oklch(61% 0.1120 91.13)",
+          "oklch(72% 0.0918 91.13)",
+          "oklch(84% 0.0574 91.13)",
+          "oklch(95% 0.0186 91.13)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Nâu mực",
+        "tonalRamp": [
+          "oklch(15% 0.0210 43.93)",
+          "oklch(26% 0.0337 43.93)",
+          "oklch(38% 0.0430 43.93)",
+          "oklch(49% 0.0462 43.93)",
+          "oklch(61% 0.0435 43.93)",
+          "oklch(72% 0.0356 43.93)",
+          "oklch(84% 0.0223 43.93)",
+          "oklch(95% 0.0072 43.93)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Giấy sáng",
+        "tonalRamp": [
+          "oklch(15% 0.0090 84.59)",
+          "oklch(26% 0.0145 84.59)",
+          "oklch(38% 0.0185 84.59)",
+          "oklch(49% 0.0199 84.59)",
+          "oklch(61% 0.0187 84.59)",
+          "oklch(72% 0.0153 84.59)",
+          "oklch(84% 0.0096 84.59)",
+          "oklch(95% 0.0031 84.59)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Kem",
+        "tonalRamp": [
+          "oklch(15% 0.0204 90.39)",
+          "oklch(26% 0.0327 90.39)",
+          "oklch(38% 0.0417 90.39)",
+          "oklch(49% 0.0448 90.39)",
+          "oklch(61% 0.0422 90.39)",
+          "oklch(72% 0.0346 90.39)",
+          "oklch(84% 0.0216 90.39)",
+          "oklch(95% 0.0070 90.39)"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Bảng xanh",
+        "tonalRamp": [
+          "oklch(15% 0.0264 179.85)",
+          "oklch(26% 0.0423 179.85)",
+          "oklch(38% 0.0540 179.85)",
+          "oklch(49% 0.0580 179.85)",
+          "oklch(61% 0.0546 179.85)",
+          "oklch(72% 0.0447 179.85)",
+          "oklch(84% 0.0280 179.85)",
+          "oklch(95% 0.0091 179.85)"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Phấn ngà",
+        "tonalRamp": [
+          "oklch(15% 0.0190 92.20)",
+          "oklch(26% 0.0305 92.20)",
+          "oklch(38% 0.0388 92.20)",
+          "oklch(49% 0.0418 92.20)",
+          "oklch(61% 0.0393 92.20)",
+          "oklch(72% 0.0322 92.20)",
+          "oklch(84% 0.0201 92.20)",
+          "oklch(95% 0.0065 92.20)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Trắng",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Xanh lam",
+        "tonalRamp": [
+          "oklch(15% 0.0623 245.49)",
+          "oklch(26% 0.1001 245.49)",
+          "oklch(38% 0.1277 245.49)",
+          "oklch(49% 0.1373 245.49)",
+          "oklch(61% 0.1292 245.49)",
+          "oklch(72% 0.1058 245.49)",
+          "oklch(84% 0.0662 245.49)",
+          "oklch(95% 0.0215 245.49)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Tên trò chơi",
+        "purpose": "Tên tiếng Việt trên tranh mở đầu."
+      },
+      "headline": {
+        "displayName": "Tên phòng",
+        "purpose": "Sổ từ, phòng trà, chợ và tiệm."
+      },
+      "title": {
+        "displayName": "Nét Khải",
+        "purpose": "Tên tiếng Trung bên cạnh tên phòng."
+      },
+      "body": {
+        "displayName": "Nội dung",
+        "purpose": "Hướng dẫn và pinyin."
+      },
+      "label": {
+        "displayName": "Nhãn",
+        "purpose": "Nút thao tác trong trò chơi."
+      },
+      "hanzi": {
+        "displayName": "Chữ Hán",
+        "purpose": "Mặt chữ ở giữa thẻ học."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 6px 14px #57250336",
+        "purpose": "Tách khung giấy và thanh lối tắt khỏi tranh."
+      },
+      {
+        "name": "button",
+        "value": "inset 0 2px 0 #ffffff55, inset 0 -4px 0 #36130038, 0 4px 8px #5c200138",
+        "purpose": "Mép sáng trên và bóng sẫm dưới nút xác nhận."
+      }
+    ],
+    "motion": [
+      {
+        "name": "arrive",
+        "value": ".55s cubic-bezier(.2,.85,.23,1)",
+        "purpose": "Tên trò chơi hiện từ phía trên."
+      },
+      {
+        "name": "button",
+        "value": ".15s ease",
+        "purpose": "Nút dịch lên và sáng dần khi rê chuột."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "market",
+        "value": "930px"
+      },
+      {
+        "name": "dock",
+        "value": "780px"
+      },
+      {
+        "name": "notebook",
+        "value": "640px"
+      },
+      {
+        "name": "creator",
+        "value": "600px"
+      },
+      {
+        "name": "short-height",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ra phố",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Xác nhận sau khi tạo nhân vật.",
+      "html": "<button class=\"ds-primary\">Ra phố</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:2px solid #592915;border-radius:15px;padding:12px 20px;font:900 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);white-space:nowrap;background:var(--jade,#006859);color:white;box-shadow:inset 0 2px 0 #ffffff55, inset 0 -4px 0 #36130038, 0 4px 8px #5c200138}.ds-primary:hover{filter:brightness(1.08)}@media(hover:hover){.ds-primary:hover{transform:translateY(-2px)}}.ds-primary{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-primary:active{scale:.97}.ds-primary:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Ngẫu nhiên",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Chọn lại diện mạo nhân vật.",
+      "html": "<button class=\"ds-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"></rect><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"></path><path d=\"M6 18h.01\"></path><path d=\"M10 14h.01\"></path><path d=\"M15 6h.01\"></path><path d=\"M18 9h.01\"></path></svg>Ngẫu nhiên</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:2px solid #592915;border-radius:15px;padding:12px 20px;font:900 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);white-space:nowrap;background:#fff3d2;color:var(--ink,#4a2e22);box-shadow:inset 0 -4px 0 #d1984b70,0 4px 8px #5c200138}.ds-secondary:hover{filter:brightness(1.08)}@media(hover:hover){.ds-secondary:hover{transform:translateY(-2px)}}.ds-secondary{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-secondary:active{scale:.97}.ds-secondary:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name": "Chơi ngay",
+      "kind": "button",
+      "refersTo": "button-start",
+      "description": "Mở màn tạo nhân vật.",
+      "html": "<button class=\"ds-start\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"></path></svg>Chơi ngay</button>",
+      "css": ".ds-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:2px solid #592915;border-radius:15px;padding:12px 20px;font:900 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);white-space:nowrap;font:800 clamp(22px,3.5dvh,34px)/1 var(--display,\"Baloo 2 Variable\",\"Nunito Variable\",sans-serif);min-height:clamp(52px,9dvh,82px);min-width:8em;border-radius:100px;padding-inline:1.4em;color:#fff9cf;background:linear-gradient(#e54922,#b32116 85%);box-shadow:inset 0 0 0 3px #ffce56,inset 0 6px 0 #ffffff55,inset 0 -8px 0 #7b131677,0 5px 10px #57250377;text-shadow:0 2px 2px #782d12}.ds-start:hover{filter:brightness(1.08)}@media(hover:hover){.ds-start:hover{transform:translateY(-2px)}}.ds-start{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-start:active{scale:.97}.ds-start:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-start{transition:none}}"
+    },
+    {
+      "name": "Tên nhân vật",
+      "kind": "input",
+      "refersTo": "name-input",
+      "description": "Tên hiển thị của chủ tiệm.",
+      "html": "<label class=\"ds-name\">Tên nhân vật<input placeholder=\"Chủ tiệm\" maxlength=\"24\"></label>",
+      "css": ".ds-name{font:800 14px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);display:flex;align-items:center;gap:10px;color:#80583e}.ds-name input{flex:1;min-width:0;font:800 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);color:var(--ink,#4a2e22);padding:10px;border:2px solid var(--ink,#4a2e22);background:white;border-radius:8px;caret-color:var(--cinnabar,#ac3020)}.ds-name input::placeholder{color:#795645}.ds-name input:focus-visible{outline:3px solid #0977bc;outline-offset:3px}"
+    },
+    {
+      "name": "Cấp độ HSK",
+      "kind": "chip",
+      "refersTo": "level-selected",
+      "description": "Nhóm chọn cấp độ cho bài luyện và sổ từ.",
+      "html": "<div class=\"ds-level\" role=\"group\" aria-label=\"Cấp độ\"><button aria-pressed=\"false\">HSK 1</button><button aria-pressed=\"false\">HSK 2</button><button aria-pressed=\"false\">HSK 3</button><button aria-pressed=\"true\">Tất cả</button></div>",
+      "css": ".ds-level{display:flex;flex-wrap:wrap;gap:6px}.ds-level button{background:#ffebbe;border:1px solid #b87738;border-radius:12px;color:var(--ink,#4a2e22);font:900 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);padding:8px 14px;min-height:40px}.ds-level [aria-pressed=true]{color:white;background:var(--jade,#006859);border-color:#005643}.ds-level button{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-level button:active{scale:.97}.ds-level button:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-level button{transition:none}}"
+    },
+    {
+      "name": "Đi nhanh",
+      "kind": "nav",
+      "refersTo": "dock",
+      "description": "Năm lối tắt ngoài phố.",
+      "html": "<nav class=\"ds-dock\" aria-label=\"Đi nhanh\"><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>Bản đồ</button><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"></path><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"></path><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"></path></svg>Tiệm</button><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 11-1 9\"></path><path d=\"m19 11-4-7\"></path><path d=\"M2 11h20\"></path><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"></path><path d=\"M4.5 15.5h15\"></path><path d=\"m5 11 4-7\"></path><path d=\"m9 11 1 9\"></path></svg>Chợ sỉ</button><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"></line><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"></line><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"></line><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"></line><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"></path></svg>Luyện HSK</button><button><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"></path></svg>Sổ từ</button></nav>",
+      "css": ".ds-dock{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:5px;background:#6a2d16;border:2px solid #491f13;padding:6px;border-radius:20px;box-shadow:inset 0 0 0 2px #e8a841,var(--lift,0 6px 14px #57250336)}.ds-dock button{display:grid;place-items:center;gap:3px;color:var(--ink,#4a2e22);border:0;border-radius:12px;background:#fff2d3;padding:9px 12px 7px;min-width:78px;font:1000 14px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);white-space:nowrap}.ds-dock button:first-child{background:#ffce69}.ds-dock button:nth-child(4){background:var(--jade,#006859);color:#fff4d8}.ds-dock button:hover{transform:translateY(-4px)}.ds-dock button{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-dock button:active{scale:.97}.ds-dock button:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-dock button{transition:none}}"
+    },
+    {
+      "name": "Thẻ học",
+      "kind": "card",
+      "refersTo": "study-card",
+      "description": "Mặt trước với nút nghe độc lập.",
+      "html": "<div class=\"ds-card\">Thẻ 1/109 · HSK 1<button class=\"ds-audio\" aria-label=\"Nghe phát âm\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"></path><path d=\"M16 9a5 5 0 0 1 0 6\"></path><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"></path></svg></button><button class=\"ds-flip\" aria-pressed=\"false\"><strong lang=\"zh-CN\">包子</strong><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path></svg>Lật thẻ để xem nghĩa</span></button></div>",
+      "css": ".ds-card{position:relative;font:400 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);padding:18px;background:#164c43;color:#fff5d6;box-shadow:inset 0 0 0 3px #ffdc89;border:5px solid #7b3b1f;border-radius:18px}.ds-card button{border:0;font:inherit}.ds-audio{display:grid;position:absolute;right:12px;top:10px;background:#ffdf81;color:#542814;padding:10px;border-radius:50%}.ds-flip{color:inherit;display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:center;min-height:clamp(220px,34dvh,330px);width:100%;padding:12px 0;background:transparent}.ds-flip strong{font-size:clamp(45px,9vw,76px);line-height:1.3}.ds-flip span{display:flex;align-items:center;gap:8px}.ds-card button{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-card button:active{scale:.97}.ds-card button:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-card button{transition:none}}"
+    },
+    {
+      "name": "Khung giấy",
+      "kind": "card",
+      "refersTo": "paper-card",
+      "description": "Tiêu đề và lời nhắc ở trang tài khoản.",
+      "html": "<section class=\"ds-paper\"><h1>Chào chủ tiệm!</h1><p>Tiến trình chỉ lưu trên trình duyệt này. Hãy dùng mật khẩu riêng cho trò chơi.</p></section>",
+      "css": ".ds-paper{max-width:440px;background:var(--paper,#fff8ea);color:var(--ink,#4a2e22);border:2px solid #774028;border-radius:18px;box-shadow:inset 0 0 0 4px #ffe8ad,var(--lift,0 6px 14px #57250336);padding:26px}.ds-paper h1{margin:0;font:800 32px/1.15 var(--display,\"Baloo 2 Variable\",\"Nunito Variable\",sans-serif)}.ds-paper p{margin:8px 0 18px;font:400 15px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Phố chợ dưới mái ngói xanh",
+    "overview": "Người chơi tìm đường bằng mặt tiền cửa tiệm. Mái ngói, biển hiệu và những sọt trái cây giúp họ nhận ra từng nơi trên phố và trên bản đồ.\n\nTrong tiệm, nền giấy sáng dành chỗ cho món hàng và tên gọi. Khi ôn từ, bảng xanh đưa chữ Hán vào giữa tầm nhìn.",
+    "keyCharacteristics": [
+      "Biển hiệu đỏ son, mái ngói xanh ngọc và đường viền vàng.",
+      "Tiếng Việt nét tròn đi cùng chữ Hán giản thể.",
+      "Hình một món hàng được dùng lại từ chợ đến kệ tiệm."
+    ],
+    "rules": [
+      {
+        "name": "The Hanzi Rule",
+        "body": "Giữ chữ Hán trên thẻ học lớn hơn pinyin và nghĩa tiếng Việt. Dùng nét Khải cho biển hiệu và tiêu đề song ngữ.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Nên giữ hình món hàng nhất quán khi đổi kích thước.",
+      "Nên đặt chữ Hán giản thể trong phần tử có thuộc tính `lang=\"zh-CN\"`."
+    ],
+    "donts": [
+      "Tránh để thanh điều hướng che phím di chuyển hoặc cửa tiệm.",
+      "Tránh dùng màu của lối tắt Luyện HSK để suy ra trạng thái đang chọn."
+    ]
+  }
+}
