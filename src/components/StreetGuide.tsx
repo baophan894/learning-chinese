@@ -4,9 +4,9 @@ import { LuckyCat } from "./assets/CityArt";
 
 const STEPS = [
   "Meo! Chào chủ tiệm mới! Mình là mèo thần tài, sẽ dẫn bạn làm quen phố Tàu.",
-  "Chạm vào đường để đi dạo. Trên máy tính, bạn cũng có thể dùng phím ← → hoặc A, D.",
+  "Chạm đường để đi dạo. Dùng phím WASD hoặc các phím mũi tên để đi bốn hướng.",
   "Đây là tiệm của bạn. Chọn cửa tiệm để vào và bán hàng cho khách bằng tiếng Trung.",
-  "Ghé chợ sỉ để học từ mới và nhập hàng cho tiệm nhé.",
+  "Ghé chợ sỉ để học từ mới. Bạn cũng có thể gặp cư dân và người chơi trên phố.",
   "Quán trà có các trò chơi luyện tiếng Trung. Sổ từ giúp bạn ôn lại những từ đã học.",
   "Mở Cài đặt để xem nhiệm vụ, nâng cấp hoặc xem lại hướng dẫn. Chúc bạn buôn may bán đắt!",
 ];

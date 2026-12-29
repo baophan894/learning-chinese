@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import { Sparkles, Trophy, LogOut, ArrowLeft, Settings, BookOpen, HelpCircle } from "lucide-react";
 import GameWelcome, { SoundButton } from "@/components/GameWelcome";
 import StreetGuide from "@/components/StreetGuide";
+import CityShopActivity, { isSpecialShop } from "@/components/CityShopActivity";
+import { HOME_X, type Point } from "@/lib/city-map";
 import ChinatownStreet2D, { BuildingId } from "@/components/ChinatownStreet2D";
 import ShopInterior2D from "@/components/ShopInterior2D";
 import WholesaleMarket2D from "@/components/WholesaleMarket2D";
@@ -20,7 +22,7 @@ export default function HomePage() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [scene, setScene] = useState<SceneId>("street");
-  const [streetX, setStreetX] = useState(1600);
+  const [streetPoint, setStreetPoint] = useState<Point>({ x: HOME_X, y: 680 });
   const [menuOpen, setMenuOpen] = useState(false);
   const [guideStep, setGuideStep] = useState<number | null>(null);
 
@@ -59,7 +61,7 @@ export default function HomePage() {
     return <GameWelcome onLogin={(u) => {
       setUser(u);
       setScene("street");
-      setStreetX(1600);
+      setStreetPoint({ x: HOME_X, y: 680 });
       if (u.tutorialComplete === false) setGuideStep(0);
     }} />;
   }
@@ -100,11 +102,11 @@ export default function HomePage() {
       {scene === "street" && (
         <ChinatownStreet2D
           user={user}
-          initialX={streetX}
+          initialPoint={streetPoint}
           paused={guideStep !== null || menuOpen}
           onOpenUpgrades={() => setScene("upgrades")}
           onEnterBuilding={(id, x) => {
-            setStreetX(x);
+            setStreetPoint(x);
             setScene(id);
           }}
         />
@@ -112,6 +114,8 @@ export default function HomePage() {
 
       {guideStep !== null && <StreetGuide step={guideStep} onNext={() => setGuideStep(s => s === null ? null : s + 1)}
         onClose={() => { setGuideStep(null); updateUser(p => ({ ...p, tutorialComplete: true })); }} />}
+
+      {isSpecialShop(scene) && <CityShopActivity shopId={scene} user={user} onUpdateUser={updateUser} onExit={exitToStreet} />}
 
       {scene === "my_shop" && (
         <div className="h-full overflow-y-auto bg-[#D9B88C] pt-16 pb-16 px-3 sm:px-6">

@@ -29,3 +29,13 @@ Tài khoản, nhân vật và tiến trình được lưu trong localStorage c�
 ## Công nghệ
 
 Next.js, React, TypeScript và Tailwind CSS. Cảnh phố và nhân vật được vẽ bằng SVG trong `src/components/assets`. Dữ liệu từ vựng và nâng cấp nằm trong `src/data`.
+
+## Phố và người chơi
+
+- Đi bằng WASD, phím mũi tên, cụm bốn nút hoặc chạm vào mặt đường.
+- Chọn cửa hàng hay cư dân để nhân vật đi tới. Cư dân có câu tiếng Trung và nút nghe.
+- Phố có tám cửa hàng. Tiệm bánh, quán mì, tiệm may và tiệm đèn có bài học từ vựng riêng.
+- Các phiên đang ở phố trao đổi vị trí và lời chào qua `/api/presence`. Mở hai trình duyệt kết nối cùng máy chủ để gặp nhau.
+- Presence hiện lưu trong bộ nhớ của một tiến trình Node, hết hạn sau 12 giây. Khi triển khai nhiều instance cần kho dùng chung như Redis để tất cả người chơi thấy nhau. Tiến trình học vẫn lưu trong trình duyệt.
+
+Các hình phố và nhân vật là SVG nguyên bản trong `src/components/assets`.

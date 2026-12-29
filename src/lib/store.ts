@@ -10,6 +10,7 @@ export interface UserProfile {
   avatar: string;
   appearance?: Appearance;
   tutorialComplete?: boolean;
+  cityWords?: string[];
   passwordHash: string;
   coins: number;
   gems: number;

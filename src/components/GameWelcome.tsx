@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import AuthScreen from "./AuthScreen";
-import { CityWorld, LuckyCat, PlayerArt, DEFAULT_APPEARANCE, SKINS, HAIRS, OUTFITS, type Appearance } from "./assets/CityArt";
+import { LuckyCat, PlayerArt, DEFAULT_APPEARANCE, SKINS, HAIRS, OUTFITS, type Appearance } from "./assets/CityArt";
+import { CityWorld } from "./assets/CityWorld";
 import { UserProfile, startNewGame, hasGuestGame, resumeGuestGame } from "@/lib/store";
 import { getSoundEnabled, setSoundEnabled, playClickSound } from "@/lib/sound";
 
