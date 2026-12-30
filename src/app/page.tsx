@@ -93,7 +93,8 @@ export default function HomePage() {
     updateUser(p => ({ ...p, tutorialComplete: true }));
   };
 
-  return <div className={outside || scene === "my_shop" ? "game outside" : "game inside"}>
+  const inTown = scene !== "upgrades" && scene !== "quests";
+  return <div className={inTown ? "game outside" : "game inside"}>
     <div inert={step !== null}>
       <header className="game-hud">
         <div className="hud-stats">

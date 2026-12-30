@@ -1,0 +1,10 @@
+{
+  "prompt": "Use reference for art style ONLY. Paint a square full bleed game background atlas, split into exactly TWO equal horizontal scenes stacked vertically, seamless hard cut at the exact middle y=50%. Each scene is panoramic, 2:1 landscape ratio. Two independent immersive gorgeous cozy game interior backgrounds for a traditional Chinese village; NO people, NO text or writing, NO letters, NO user interface, no signs. Not shop facades. High craft, warm sunlight, rich painterly dimensional color with fine dark brown contour lines, inviting and uplifting, same style as reference. TOP HALF ONLY: Interior of the green village tea house (top left of reference). Scene around a tea tasting table. Jade green curtains framing a wide serene view of a sunny garden pond, misty green mountains, bamboo and waterfall, wooden pillars. At FRONT LEFT a close up large creamy porcelain teapot with delicate painted cherry blossoms and cups on a glowing wooden tea ceremony tray. Upper left hanging tea sprigs and crimson tassels. Lacquered wood floor and low tables to the RIGHT. BOTTOM HALF ONLY: A completely different intimate traditional Chinese bookshop study in blue indigo with antique floor to ceiling dark wooden bookcases filled with threadbound blue book sets at left, library ladder, carved lattice windows with blue dusk sky, gold warm scholar's lamps, long writing desk across foreground strewn with a few scrolls, porcelain brush holders, inkstone, and some little white plum blossoms at right edge, leave center empty. Books have no writing. No lines or borders between scenes.",
+  "area": {
+    "left": 0,
+    "top": 629,
+    "width": 1254,
+    "height": 623
+  },
+  "createdAt": "2026-12-30T03:04:11.543Z"
+}

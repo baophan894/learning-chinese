@@ -10,6 +10,8 @@ colors:
   cream: "#fff3d2"
   board: "#164c43"
   chalk: "#fff5d6"
+  study-paper: "#fffaed"
+  study-ink: "#263a5a"
   white: "#ffffff"
   focus: "#0977bc"
 typography:
@@ -37,8 +39,8 @@ typography:
     fontSize: "16px"
     fontWeight: 900
   hanzi:
-    fontSize: "clamp(45px, 9vw, 76px)"
-    lineHeight: 1.3
+    fontSize: "clamp(44px, 6vw, 82px)"
+    lineHeight: 1.25
 rounded:
   input: "8px"
   tile: "12px"
@@ -82,10 +84,9 @@ components:
     rounded: "{rounded.frame}"
     padding: "6px"
   study-card:
-    backgroundColor: "{colors.board}"
-    textColor: "{colors.chalk}"
-    rounded: "{rounded.card}"
-    padding: "18px"
+    backgroundColor: "{colors.study-paper}"
+    textColor: "{colors.study-ink}"
+    padding: "0.75em 1em"
   paper-card:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -100,7 +101,7 @@ components:
 
 Người chơi tìm đường bằng mặt tiền cửa tiệm. Mái ngói, biển hiệu và những sọt trái cây giúp họ nhận ra từng nơi trên phố và trên bản đồ.
 
-Trong tiệm, nền giấy sáng dành chỗ cho món hàng và tên gọi. Khi ôn từ, bảng xanh đưa chữ Hán vào giữa tầm nhìn.
+Mỗi nơi có một cảnh riêng. Người chơi chạm trực tiếp vào món hàng trong tranh để học tên gọi, chọn trò trên bảng xanh ngọc ở quán trà và ôn chữ Hán trên trang sổ màu ngà.
 
 **Key Characteristics:**
 - Biển hiệu đỏ son, mái ngói xanh ngọc và đường viền vàng.
@@ -109,13 +110,13 @@ Trong tiệm, nền giấy sáng dành chỗ cho món hàng và tên gọi. Khi 
 
 ## Colors
 
-- **Xanh ngọc** đánh dấu lựa chọn, câu trả lời đúng và nút xác nhận.
-- **Đỏ son** nhấn tên phòng bằng tiếng Trung và nút nhiệm vụ. **Vàng mật** làm nổi nút nghe và phần giải nghĩa trên bảng xanh.
+- **Xanh ngọc** là màu chủ đạo của quán trà. Nhãn đang chọn và nút xác nhận dùng màu riêng của từng tiệm.
+- **Đỏ son** nhấn nút nhiệm vụ. **Vàng mật** làm nổi nút nghe và tên trò chơi trên bảng xanh.
 - **Nâu mực** đi trên giấy sáng hoặc nền kem. Chữ màu phấn dùng trên bảng, chữ trắng dùng trên nút xanh. Vòng xanh lam báo vị trí bàn phím.
 
 ## Typography
 
-Baloo 2 làm tên trò chơi và tiêu đề phòng. Nunito dùng cho hướng dẫn, nhãn và pinyin. Tiêu đề phòng thường giảm từ 34 xuống 28 px trên điện thoại. Tên tiếng Trung bên cạnh dùng nét Khải.
+Baloo 2 làm tên trò chơi và tiêu đề phòng. Nunito dùng cho hướng dẫn, nhãn và pinyin. Trên biển hiệu song ngữ, tên tiếng Trung nét Khải đứng trước tên tiếng Việt. Cỡ chữ của biển giảm còn 18 px trên điện thoại dọc.
 
 **The Hanzi Rule.** Giữ chữ Hán trên thẻ học lớn hơn pinyin và nghĩa tiếng Việt. Dùng nét Khải cho biển hiệu và tiêu đề song ngữ.
 
@@ -123,7 +124,11 @@ Baloo 2 làm tên trò chơi và tiêu đề phòng. Nunito dùng cho hướng d
 
 Sân chơi cao bằng màn hình (100dvh). Thanh trạng thái nằm trên, lối đi nhanh nằm dưới. Khi chiều rộng không quá 780 px, các phím di chuyển nằm phía trên thanh lối tắt. Màn hình dọc với tỉ lệ rộng/cao tối đa 4/5 dùng tranh riêng, xếp dọc tên trò chơi và hai nút mở đầu.
 
-Phòng cuộn dọc, rộng tối đa 1080 px. Sổ từ và phòng trà thu về 740 px. Tại chợ, danh sách hàng chiếm 40% chiều rộng rồi chuyển thành hàng cuộn ngang ở 930 px trở xuống.
+Các tiệm học từ, chợ sỉ, quán trà và thư viện dùng tranh toàn màn hình. Tiệm bánh đặt bánh trên đĩa, quán mì bày tô dọc quầy, tiệm may treo đồ trên giá và tiệm đèn lồng treo đèn cao thấp. Khi tỉ lệ rộng/cao không quá 11/10, bốn tiệm này dành phần dưới màn hình cho bài học.
+
+- **Chợ sỉ** đặt người bán và lời thoại phía trên sạp. Hàng hóa xếp hai tầng khi màn hình ngang và ba tầng khi màn hình dọc.
+- **Quán trà** đặt chủ quán và bộ chọn cấp độ bên trái, bảng trò chơi xanh ngọc viền gỗ bên phải. Trên điện thoại dọc, bảng nằm dưới bộ chọn cấp độ.
+- **Thư viện** đặt sổ từ gáy xanh lam ở giữa, rộng tối đa 760 px. Trên điện thoại dọc, sổ chiếm trọn chiều rộng vùng nội dung và bộ chọn chủ đề nằm dưới các cấp HSK.
 
 ## Elevation & Depth
 
@@ -131,14 +136,15 @@ Nền đồi núi phủ nâu giúp tách khung giấy khỏi cảnh vật. Viề
 
 ## Shapes
 
-Ô nhập bo nhẹ. Ô hàng và nút chọn cấp độ bo nhiều hơn. Khung giấy và thẻ học có góc tròn rộng, nút âm thanh hình tròn.
+Ô nhập bo nhẹ. Ô hàng và nút chọn cấp độ bo nhiều hơn. Khung giấy bo góc rộng, trang thẻ học có viền kép và góc vuông, nút âm thanh hình tròn.
 
 ## Components
 
-- **Nút** dùng xanh ngọc cho thao tác chính, kem cho thao tác phụ. Nút Chơi ngay có nền đỏ chuyển sắc và viền vàng. Khi rê chuột, nút sáng lên và nhích lên 2 px.
-- **Tên nhân vật** có nhãn bên cạnh, nền trắng và con trỏ đỏ son. Khi dùng bàn phím, ô nhập và nút có vòng xanh lam dày 3 px, cách mép 3 px.
-- **Lối đi nhanh** đặt biểu tượng trên tên điểm đến. Bản đồ nền vàng và Luyện HSK nền xanh có màu cố định. Trong bộ lọc HSK, nền xanh thể hiện cấp đang chọn.
-- **Thẻ học** tách nút nghe ở góc phải khỏi vùng lật thẻ. Khi lật, giữ lại chữ Hán và hiện pinyin, nghĩa cùng gợi ý.
+- **Nút** dùng xanh ngọc hoặc màu riêng của tiệm cho thao tác chính, kem cho thao tác phụ. Nút Chơi ngay có nền đỏ chuyển sắc và viền vàng. Khi rê chuột, nút sáng lên và nhích lên 2 px.
+- **Tên nhân vật** có nhãn bên cạnh, nền trắng và con trỏ đỏ son. Khi dùng bàn phím, ô nhập có vòng xanh lam dày 3 px, cách mép 3 px. Trong các tiệm học từ, nút có viền vàng nhạt kèm vòng xanh lam.
+- **Lối đi nhanh** đặt biểu tượng trên tên điểm đến. Bản đồ nền vàng và Luyện HSK nền xanh có màu cố định. Trong bộ lọc HSK, cấp đang chọn có nền xanh ngọc ở quán trà và xanh lam ở thư viện.
+- **Hàng hóa** là nút bấm gồm hình và nhãn. Khi chọn một món, hình sáng lên, nhãn đổi màu và hiện mũi tên nhỏ phía dưới.
+- **Thẻ học** trên trang giấy ngà tách nút nghe ở góc phải khỏi vùng lật thẻ. Khi lật, giữ lại chữ Hán và hiện pinyin, nghĩa cùng gợi ý.
 
 ## Do's and Don'ts
 

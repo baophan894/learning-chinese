@@ -586,3 +586,11 @@ export type Level = "all" | 1 | 2 | 3;
 export function wordsFor(level: Level) {
   return level === "all" ? HANZI_VOCAB : HANZI_VOCAB.filter(w => w.hsk === level);
 }
+
+// The cityWords save key uses the position of each word within its shop.
+export const CITY_LESSONS = {
+  bakery: ["baozi","mianbao","dangao"],
+  noodles: ["mian","niurou","tang"],
+  tailor: ["yifu","qunzi","maozi"],
+  lanterns: ["denglong","hongse","guang"],
+} as const;

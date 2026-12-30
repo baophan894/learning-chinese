@@ -143,6 +143,34 @@
           "oklch(84% 0.0662 245.49)",
           "oklch(95% 0.0215 245.49)"
         ]
+      },
+      "study-paper": {
+        "role": "neutral",
+        "displayName": "Giấy ngà",
+        "tonalRamp": [
+          "oklch(15% 0.0081 89.35)",
+          "oklch(26% 0.0131 89.35)",
+          "oklch(38% 0.0166 89.35)",
+          "oklch(49% 0.0179 89.35)",
+          "oklch(61% 0.0168 89.35)",
+          "oklch(72% 0.0138 89.35)",
+          "oklch(84% 0.0086 89.35)",
+          "oklch(95% 0.0028 89.35)"
+        ]
+      },
+      "study-ink": {
+        "role": "neutral",
+        "displayName": "Mực xanh đậm",
+        "tonalRamp": [
+          "oklch(15% 0.0281 259.47)",
+          "oklch(26% 0.0452 259.47)",
+          "oklch(38% 0.0576 259.47)",
+          "oklch(49% 0.0619 259.47)",
+          "oklch(61% 0.0583 259.47)",
+          "oklch(72% 0.0477 259.47)",
+          "oklch(84% 0.0299 259.47)",
+          "oklch(95% 0.0097 259.47)"
+        ]
       }
     },
     "typographyMeta": {
@@ -152,7 +180,7 @@
       },
       "headline": {
         "displayName": "Tên phòng",
-        "purpose": "Sổ từ, phòng trà, chợ và tiệm."
+        "purpose": "Tên tiếng Việt trên biển hiệu song ngữ."
       },
       "title": {
         "displayName": "Nét Khải",
@@ -198,7 +226,7 @@
     "breakpoints": [
       {
         "name": "market",
-        "value": "930px"
+        "value": "(orientation: portrait)"
       },
       {
         "name": "dock",
@@ -206,7 +234,7 @@
       },
       {
         "name": "notebook",
-        "value": "640px"
+        "value": "670px"
       },
       {
         "name": "creator",
@@ -271,9 +299,9 @@
       "name": "Thẻ học",
       "kind": "card",
       "refersTo": "study-card",
-      "description": "Mặt trước với nút nghe độc lập.",
+      "description": "Trang sổ màu ngà với chữ Hán ở giữa và nút nghe riêng ở góc phải.",
       "html": "<div class=\"ds-card\">Thẻ 1/109 · HSK 1<button class=\"ds-audio\" aria-label=\"Nghe phát âm\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"></path><path d=\"M16 9a5 5 0 0 1 0 6\"></path><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"></path></svg></button><button class=\"ds-flip\" aria-pressed=\"false\"><strong lang=\"zh-CN\">包子</strong><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path></svg>Lật thẻ để xem nghĩa</span></button></div>",
-      "css": ".ds-card{position:relative;font:400 16px/1.5 var(--font-sans,\"Nunito Variable\",sans-serif);padding:18px;background:#164c43;color:#fff5d6;box-shadow:inset 0 0 0 3px #ffdc89;border:5px solid #7b3b1f;border-radius:18px}.ds-card button{border:0;font:inherit}.ds-audio{display:grid;position:absolute;right:12px;top:10px;background:#ffdf81;color:#542814;padding:10px;border-radius:50%}.ds-flip{color:inherit;display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:center;min-height:clamp(220px,34dvh,330px);width:100%;padding:12px 0;background:transparent}.ds-flip strong{font-size:clamp(45px,9vw,76px);line-height:1.3}.ds-flip span{display:flex;align-items:center;gap:8px}.ds-card button{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-card button:active{scale:.97}.ds-card button:focus-visible{outline:3px solid #0977bc;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-card button{transition:none}}"
+      "css": ".ds-card{position:relative;font:800 clamp(15px,min(1.45vw,2.55dvh),23px)/1.3 var(--font-sans,\"Nunito Variable\",sans-serif);margin:.85em 0;padding:.75em 1em;border:3px double #b48038;color:#263a5a;background:#fffaed}.ds-card button{border:0;font:inherit}.ds-audio{display:grid;position:absolute;top:.45em;right:.65em;padding:.5em;background:#ffdf81;color:#542814;border-radius:50%}.ds-flip{color:inherit;display:flex;flex-direction:column;justify-content:center;gap:.6em;align-items:center;min-height:clamp(180px,30dvh,350px);width:100%;padding:.7em 0;background:transparent}.ds-flip strong{font-size:clamp(44px,6vw,82px);line-height:1.25}.ds-flip span{display:flex;align-items:center;gap:.45em;max-width:520px}.ds-card button{cursor:pointer;transition:transform .15s ease,background-color .15s,filter .15s}.ds-card button:active{scale:.97}.ds-card button:focus-visible{outline:3px solid #fff8a3;outline-offset:3px;box-shadow:0 0 0 5px #1058a1}@media(max-width:780px),(max-height:500px){.ds-card{font-size:14px}}@media(max-width:670px),(max-aspect-ratio:4/5){.ds-card{padding:.8em .55em}}@media(max-height:680px) and (orientation:portrait){.ds-flip{min-height:125px}}@media(max-height:500px) and (orientation:landscape){.ds-card{font-size:13px}.ds-flip{min-height:70px}}@media(max-height:400px) and (orientation:landscape){.ds-card{margin:.4em 0;padding:.45em}.ds-flip strong{font-size:36px}.ds-flip{padding:.25em 0;gap:.25em}}@media(prefers-reduced-motion:reduce){.ds-card button{transition:none}}"
     },
     {
       "name": "Khung giấy",
@@ -286,7 +314,7 @@
   ],
   "narrative": {
     "northStar": "Phố chợ dưới mái ngói xanh",
-    "overview": "Người chơi tìm đường bằng mặt tiền cửa tiệm. Mái ngói, biển hiệu và những sọt trái cây giúp họ nhận ra từng nơi trên phố và trên bản đồ.\n\nTrong tiệm, nền giấy sáng dành chỗ cho món hàng và tên gọi. Khi ôn từ, bảng xanh đưa chữ Hán vào giữa tầm nhìn.",
+    "overview": "Người chơi tìm đường bằng mặt tiền cửa tiệm. Mái ngói, biển hiệu và những sọt trái cây giúp họ nhận ra từng nơi trên phố và trên bản đồ.\n\nMỗi nơi có một cảnh riêng. Người chơi chạm trực tiếp vào món hàng trong tranh để học tên gọi, chọn trò trên bảng xanh ngọc ở quán trà và ôn chữ Hán trên trang sổ màu ngà.",
     "keyCharacteristics": [
       "Biển hiệu đỏ son, mái ngói xanh ngọc và đường viền vàng.",
       "Tiếng Việt nét tròn đi cùng chữ Hán giản thể.",

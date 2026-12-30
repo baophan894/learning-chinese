@@ -1,0 +1,10 @@
+{
+  "prompt": "Create a PROFESSIONAL GAME SPRITE SHEET on fully transparent background. 3:4 portrait canvas. EXACTLY TWELVE separate single icon sprites in 3 equal columns and 4 equal rows, each sprite centered at the center of its own invisible square, equal generous 15% clear margin around each sprite. No overlap no touching. Match the reference's crisp detailed warmly handpainted rendering, vibrant colors, defined dark brown outline, game items seen at slight downward angle. NO words, letters, borders, backdrop, cards, ground, UI, lighting outside icons, or grid lines. TOP ROW left to right: one white Chinese steamed pleated bao bun inside round open bamboo steamer basket; one small golden loaf of crusty bread with slashes; one beautiful whole strawberry shortcake with whipped cream and strawberries. SECOND ROW: one deep blue-white porcelain bowl of golden noodles lifted up by chopsticks; one white dish of sliced braised beef garnished by green herbs; one round green ceramic pot of clear vegetable soup with a white spoon. THIRD ROW: one ornate turquoise Chinese traditional buttoned silk jacket on a tiny wooden clothes hanger; one beautiful rosy long flowing pleated skirt with embroidered plum blossoms on a wooden hanger; one elegant round purple embroidered traditional cap with red top bead. FOURTH ROW: one round traditional red Chinese festival hanging lantern with gold tassel; one bright red flowing silk ribbon tied into a decorative bow with long tails (representing color red); one bright shining eight pointed golden star with a few little glints to represent light. All sprites roughly same visual weight, clearly isolated with transparent margin on ALL sides. Each row contains 3 distinct sprites.",
+  "area": {
+    "left": 362,
+    "top": 362,
+    "width": 362,
+    "height": 362
+  },
+  "createdAt": "2026-12-30T03:03:03.608Z"
+}

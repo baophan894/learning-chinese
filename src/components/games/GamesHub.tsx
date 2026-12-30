@@ -1,5 +1,7 @@
 "use client";
 
+import { Shopkeeper, ShopName } from "../StreetVenue";
+import "../study.css";
 import { LevelPicker } from "../LevelPicker";
 import { useState } from "react";
 import { ChevronRight, Keyboard, Zap, Grid3X3, Flame, Languages } from "lucide-react";
@@ -43,12 +45,16 @@ export default function GamesHub({ onUpdateUser }: {
     const Game = games[active].play;
     return <Game level={level} onExit={() => selectGame(null)} onFinish={finish}/>;
   }
-  return <div className="tea-room">
-    <h2>Quán trà <span lang="zh-CN">茶馆</span></h2>
-    <p>Chọn cấp độ để luyện tiếng Trung và kiếm xu.</p>
-    <LevelPicker level={level} onChange={setLevel}/>
-    <p>{wordsFor(level).length} từ · {SENTENCE_PUZZLES.filter(s => level === "all" || s.hsk === level).length} câu · {level === "all" ? "Gồm cả từ vựng trong phố" : "Theo HSK 3.0"}</p>
-    {reward && <p role="status" className="answer-right">{reward}</p>}
+  return <div className="venue tea-room">
+    <ShopName venue="tea_games"/>
+    <div className="tea-host">
+      <Shopkeeper venue="tea_games"/>
+      <div className="tea-levels">
+        <LevelPicker level={level} onChange={setLevel}/>
+        <p>{wordsFor(level).length} từ · {SENTENCE_PUZZLES.filter(s => level === "all" || s.hsk === level).length} câu · {level === "all" ? "Gồm cả từ vựng trong phố" : "Theo HSK 3.0"}</p>
+        {reward && <p role="status" className="answer-right">{reward}</p>}
+      </div>
+    </div>
     <div className="game-list">{games.map(({name,desc,icon:Icon},i) =>
       <button key={name} onClick={() => {playClickSound(); setReward(""); selectGame(i);}}>
         <Icon/><span><strong>{name}</strong>{desc}</span><ChevronRight/>

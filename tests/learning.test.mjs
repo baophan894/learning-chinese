@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HANZI_VOCAB, SENTENCE_PUZZLES, wordsFor } from '../src/data/hanziData.ts';
+import { readFileSync } from 'node:fs';
+import { CITY_LESSONS, HANZI_VOCAB, SENTENCE_PUZZLES, wordsFor } from '../src/data/hanziData.ts';
 import { SHOP_SHELF_ITEMS, orderLines, saleReward, shopInventory } from '../src/data/shelf.ts';
 import { MENU_DISHES } from '../src/data/shopData.ts';
 
@@ -58,4 +59,25 @@ test('Sales include quantities, tips, and only purchased upgrades', () => {
   assert.deepEqual(saleReward(20,2,[],false,true),{coins:40,xp:15,reputation:6});
   assert.deepEqual(saleReward(20,2,['lanterns','steamer'],true,false),{coins:71,xp:23,reputation:12});
   assert.deepEqual(saleReward(20,2,['tea_table','master_wok'],false,true),{coins:58,xp:20,reputation:16});
+});
+
+test('Every workshop has a distinct scene and three illustrated, playable vocabulary choices', () => {
+  const scenes = new Set();
+  function art(name) {
+    const bytes = readFileSync(new URL('../public/art/' + name + '.webp', import.meta.url));
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', name);
+    return bytes;
+  }
+  for (const [shop, ids] of Object.entries(CITY_LESSONS)) {
+    scenes.add(art(shop).toString('base64'));
+    assert.equal(new Set(ids).size, 3, shop);
+    for (const id of ids) {
+      assert.ok(HANZI_VOCAB.some(word => word.id === id), id);
+      art('wares/' + id);
+    }
+  }
+  for (const shop of ['wholesale', 'tea-room', 'library']) {
+    scenes.add(art(shop).toString('base64'));
+  }
+  assert.equal(scenes.size, 7);
 });

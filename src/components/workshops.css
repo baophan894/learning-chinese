@@ -1,0 +1,187 @@
+.workshop .shopkeeper,.wares,.lesson { position:absolute; }
+.wares { display:flex; align-items:stretch; justify-content:space-around; }
+.wares button {
+  position:relative; display:flex; align-items:center; flex-direction:column; justify-content:flex-end;
+  width:32%; font-size:clamp(16px,min(1.7vw,3dvh),28px); border-radius:20%;
+}
+.ware-art {
+  position:relative; flex:1; width:100%; min-height:0;
+  background-position:center bottom; background-size:contain; background-repeat:no-repeat;
+  filter:drop-shadow(0 .24em .15em #49120c57);
+  transition:transform 220ms ease-out; transform-origin:bottom;
+}
+.wares button[aria-pressed=true] .ware-art {
+  filter:drop-shadow(0 0 .15em #fff5c4) drop-shadow(0 0 .4em #ffa216);
+  transform:translateY(-4%) scale(1.09);
+}
+.wares button:hover .ware-art { transform:translateY(-7%) scale(1.08); }
+.lesson {
+  display:flex; flex-direction:column; align-items:center; gap:.42em;
+  padding:.85em 1em; background:var(--paper); color:var(--letter); text-align:center;
+  border:3px solid var(--trim); border-radius:1.4em; box-shadow:var(--lift);
+  width:max-content; min-width:min(26vw,460px);
+}
+.lesson-progress { color:var(--accent); font-weight:950; font-size:.9em; }
+.lesson-sound { display:flex; align-items:center; gap:.65em; }
+.lesson-sound h2[lang] { font:900 2.5em/1.12 var(--font-hanzi); }
+.next-word { color:var(--accent); display:flex; align-items:center; font-weight:900; padding:.3em .55em; }
+.next-word:hover { text-decoration:underline; }
+.quiz-choices { display:flex; justify-content:center; gap:.4em; font-size:.92em; }
+.lesson .game-button { border-radius:.9em; }
+.workshop .game-button:enabled:hover { transform:translateY(-2px); }
+
+/* Morning bakery. The counter runs across the whole storefront. */
+.bakery { --scenery:url(/art/bakery.webp); --accent:#a32f3e; --paper:#fff5e8; }
+.bakery .shop-nameplate { background:#a32f3e; }
+.bakery .shopkeeper { left:24%; bottom:37%; width:min(19vw,35dvh); clip-path:inset(0 0 20%); transform:translateY(20%); }
+.bakery .lesson {
+  left:58%; top:39%; transform:translate(-50%,-50%);
+  box-shadow:inset 0 0 0 .23em #ffc6bc,var(--lift);
+}
+.bakery .lesson::after {
+  content:""; background:var(--paper); position:absolute; right:100%; top:62%;
+  width:1.3em; aspect-ratio:1; border:solid var(--trim); border-width:0 0 3px 3px;
+  transform:translateX(50%) rotate(45deg);
+}
+.bakery .wares { inset:61% 11% 11%; }
+.bakery .wares button::before {
+  content:""; position:absolute; bottom:1.35em; width:70%; height:30%; border-radius:50%;
+  background:#fff8e4; border:.18em solid #a04428; box-shadow:inset 0 0 0 .25em #ffc695,0 .3em .35em #6d24094f;
+}
+.bakery .ware-tag { margin-top:.22em; }
+
+/* Noodle bar. The menu is a wall scroll and the dishes follow the bar. */
+.noodles { --scenery:url(/art/noodles.webp); --accent:#155761; --paper:#fff1cb; }
+.noodles .shop-nameplate { background:#134b52; }
+.noodles .lesson {
+  top:48%; left:6%; transform:translateY(-50%); padding:1.35em 1em;
+  border-radius:0; border:double .35em #9b411c;
+}
+.noodles .lesson::before,.noodles .lesson::after {
+  content:""; position:absolute; height:.85em; width:100%; border-radius:.3em; border:2px solid #562117;
+  background:linear-gradient(#df9744,#983813 60%,#6c230f);
+}
+.noodles .lesson::before { top:-.75em; }
+.noodles .lesson::after { bottom:-.75em; }
+.noodles .shopkeeper { left:44%; width:min(19vw,34dvh); bottom:28%; transform:translateY(20%); clip-path:inset(0 0 20%); }
+.noodles .wares { inset:65% 6% 7% 33%; }
+.noodles .wares button:first-child { bottom:5%; }
+.noodles .wares button:last-child { top:6%; }
+
+/* Silk atelier. Hang each item from the brass rail in the painted alcove. */
+.tailor { --scenery:url(/art/tailor.webp); --accent:#783866; --paper:#fff1f0; }
+.tailor .shop-nameplate { background:#773465; }
+.tailor .wares { inset:23% 19.5% 36% 47.5%; }
+.tailor .wares button::before {
+  content:""; display:block; width:3px; height:25%; flex:none; background:#7f4219;
+  box-shadow:1px 0 #ffda74;
+}
+/* Compensate for transparent headroom above the hooks and the hat bead. */
+.tailor .wares button::before { margin-bottom:-5%; }
+.tailor .wares button:nth-child(2)::before { height:45%; margin-bottom:-2%; }
+.tailor .wares button:last-child::before { margin-bottom:-16%; }
+.tailor .ware-art { background-position:center top; background-size:contain; transform-origin:top; }
+.tailor .wares button:is(:hover,[aria-pressed=true]) .ware-art { transform:scale(1.09); }
+.tailor .shopkeeper { width:min(22vw,39dvh); right:7%; bottom:4%; }
+.tailor .lesson {
+  left:26%; bottom:5%; transform:translateX(-50%); padding:1.35em;
+  border-radius:.4em 2.3em .4em 2.3em; border-color:#802b57;
+  outline:2px dashed #b86a8e; outline-offset:-.55em;
+}
+
+/* Night workshop. Different lengths of cord catch the light. */
+.lanterns { --scenery:url(/art/lanterns.webp); --accent:#943112; }
+.lanterns .wares { inset:0 23% 45%; }
+.lanterns .wares button { padding-top:12%; }
+.lanterns .wares button::before { content:""; position:absolute; top:-25%; height:90%; width:3px; background:#dc8e39; z-index:-1; }
+.lanterns .wares button:nth-child(2) { top:7%; }
+.lanterns .ware-art { max-height:26dvh; filter:drop-shadow(0 0 .5em #ffcc6eaa); }
+.lanterns .wares [aria-pressed=true] .ware-art { filter:drop-shadow(0 0 .9em #ffcc56) drop-shadow(0 0 .2em #fff5be); }
+.lanterns .shopkeeper { width:min(21vw,33dvh); right:16%; bottom:4%; }
+.lanterns .lesson {
+  bottom:4%; left:37%; transform:translateX(-50%);
+  background:#252249; color:#fff2db; border:double 5px #ffcd6d;
+  box-shadow:0 0 22px #ffae4b6b,var(--lift);
+}
+.lanterns .lesson :is(.next-word,.lesson-progress,.answer-right) { color:#ffdf87; }
+.lanterns .lesson .answer-wrong { color:#ffc4bb; }
+
+@media(min-aspect-ratio:11/10) and (max-width:1100px) {
+  .workshop .shop-nameplate { left:63%; }
+  .bakery .shop-nameplate { left:19%; }
+  .lanterns .shop-nameplate { left:15%; }
+  .tailor .lesson { left:25%; }
+  .noodles .lesson { left:3%; }
+  .bakery .shopkeeper { left:18%; }
+  .quiz-choices .game-button.secondary { padding:.55em; }
+}
+@media(min-aspect-ratio:11/10) and (max-height:600px) {
+  .workshop .shop-nameplate { left:75%; }
+  .bakery .shop-nameplate,.lanterns .shop-nameplate { left:16%; }
+  .workshop .lesson { padding:.65em 1em; gap:.22em; }
+  .lesson-sound h2[lang] { font-size:2em; }
+  .lesson-sound button { height:2.1em; width:2.1em; }
+  .wares button { font-size:15px; }
+  .bakery .lesson { top:38%; left:59%; }
+  .bakery .shopkeeper { left:20%; }
+  .noodles .lesson { top:50%; }
+  .tailor .lesson { padding:1em; }
+  .lanterns .lesson { bottom:2%; }
+  .lanterns .wares { inset:0 18% 49% 30%; }
+}
+@media(min-aspect-ratio:11/10) and (max-height:500px) {
+  .lanterns .wares { bottom:54%; }
+  .workshop .lesson { display:grid; grid-template-columns:auto auto; column-gap:.9em; row-gap:.18em; justify-items:center; }
+  .lesson-progress,.lesson-sound,.lesson p,.lesson .quiz-choices { grid-column:1/-1; }
+  .lesson:has(.quiz-choices) .next-word,.lesson:has(.answer-right)>.game-button { grid-column:1/-1; }
+  .lesson .next-word { padding:.15em; }
+  .lesson .quiz-choices { font-size:1em; }
+  .lesson .quiz-choices .game-button.secondary { padding:.45em; }
+  .bakery .lesson { top:calc(30% + 24px); left:60%; }
+  .tailor .lesson { left:26%; }
+  .lanterns .lesson { left:35%; }
+}
+@media(max-aspect-ratio:11/10) {
+  .workshop { --desk:clamp(211px,31dvh,300px); min-height:540px; }
+  .workshop::before { bottom:var(--desk); background-size:cover; }
+  .workshop .shopkeeper { width:min(38vw,24dvh); }
+  .workshop { font-size:clamp(14px,2.2dvh,21px); }
+  .workshop .lesson {
+    top:auto; bottom:0; left:0; transform:none; width:100%; height:var(--desk); gap:.4em;
+    padding:.9em .5em; border-radius:0; justify-content:center;
+  }
+  .workshop .lesson::after { display:none; }
+  .workshop .shop-nameplate { top:var(--hud); }
+  .workshop .wares { inset:auto 2% calc(var(--desk) + 7dvh); height:18dvh; }
+  .bakery .shopkeeper,.noodles .shopkeeper { left:50%; transform:translate(-50%,20%); }
+  .bakery .shopkeeper { bottom:calc(var(--desk) + (100% - var(--desk)) * .37); }
+  .noodles .shopkeeper { bottom:calc(var(--desk) + (100% - var(--desk)) * .25); }
+  .noodles .wares { bottom:calc(var(--desk) + 3dvh); height:16dvh; }
+  .noodles .lesson::before { width:96%; }
+  .bakery::before { background-position:28% center; }
+  .noodles::before { background-position:70% center; }
+  .tailor::before { background-position:66% center; }
+  .tailor .wares { top:max(96px,calc((100% - var(--desk)) * .22)); height:22dvh; left:5%; right:5%; }
+  .tailor .wares::before { content:""; position:absolute; top:-3px; height:6px; width:100%; border-radius:4px; background:#ebad4a; border:1px solid #61330e; }
+  .tailor .shopkeeper,.lanterns .shopkeeper { bottom:calc(var(--desk) + 1%); right:32%; }
+  .tailor .wares button::before { height:6%; }
+  .tailor .wares button:nth-child(2)::before { height:17%; }
+  .lanterns .wares { top:0; height:37dvh; padding-top:94px; }
+  .lanterns .wares button { padding:0; }
+  .lanterns .wares button::before { top:-110%; height:148%; }
+  .lanterns .wares button:nth-child(2) { top:-5%; }
+  .workshop .quiz-choices { font-size:1em; }
+  .workshop .quiz-choices button { padding:.7em; }
+}
+
+@media(max-height:385px) and (orientation:landscape) {
+  .noodles .wares { left:38%; }
+  .lanterns .wares button:nth-child(2) { top:1%; }
+  .lanterns .wares { bottom:53%; }
+}
+@media(min-width:1300px) {
+  .lanterns .shop-nameplate { left:68%; }
+}
+@media(max-width:370px) and (orientation:portrait) {
+  .workshop .quiz-choices button { padding:.7em .5em; }
+}
