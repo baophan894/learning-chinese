@@ -7,7 +7,7 @@ import Image from "next/image";
 import { ArrowLeft, Dices, Play, Store } from "lucide-react";
 
 const AuthScreen = dynamic(() => import("./AuthScreen"));
-import { LuckyCat, PlayerArt, DEFAULT_APPEARANCE, SKINS, HAIRS, OUTFITS, type Appearance } from "./assets/CityArt";
+import { LuckyCat, PlayerArt, DEFAULT_APPEARANCE, SKINS, HAIRS, HAIRSTYLES, OUTFITS, type Appearance } from "./assets/CityArt";
 
 import { UserProfile, startNewGame, hasGuestGame, resumeGuestGame } from "@/lib/store";
 import { getSoundEnabled, setSoundEnabled, playClickSound } from "@/lib/sound";
@@ -56,7 +56,7 @@ export default function GameWelcome({ onLogin }: { onLogin: (u: UserProfile) => 
         <div className="preview-cat"><LuckyCat /></div>
         <p>{appearance.gender === "female" ? "Nữ" : "Nam"} · {OUTFITS.length > appearance.outfit ? "Trang phục phố Tàu" : ""}</p>
         <div className="gender-options">{(["female", "male"] as const).map(g => <button key={g}
-          className={appearance.gender === g ? "chosen" : ""} onClick={() => change({ gender: g })}>
+          className={appearance.gender === g ? "chosen" : ""} aria-pressed={appearance.gender === g} onClick={() => change({ gender: g })}>
           <b className="font-hanzi">{g === "female" ? "女" : "男"}</b> {g === "female" ? "Nữ" : "Nam"}
         </button>)}</div>
       </section>
@@ -70,8 +70,8 @@ export default function GameWelcome({ onLogin }: { onLogin: (u: UserProfile) => 
           {tab === "look" && <>
             <p>MÀU DA</p><div className="swatch-row">{SKINS.map((c, i) => <button key={c} aria-label={`Màu da ${i+1}`}
               className={appearance.skin === i ? "selected" : ""} style={{ backgroundColor: c }} onClick={() => change({skin:i})} />)}</div>
-            <p>KIỂU TÓC</p><div className="style-options">{[["发髻","Búi trâm"],["辫子","Tóc bím"],["马尾","Đuôi ngựa"],["卷发","Tóc xoăn"],["双髻","Hai búi"],["长发","Tóc dài"]].map(([cn,vi],i) =>
-              <button key={cn} className={appearance.style === i ? "chosen" : ""} onClick={() => change({style:i})}>
+            <p>KIỂU TÓC</p><div className="style-options">{HAIRSTYLES[appearance.gender].map(([cn,vi],i) =>
+              <button key={cn} aria-pressed={appearance.style === i} className={appearance.style === i ? "chosen" : ""} onClick={() => change({style:i})}>
                 <b className="font-hanzi">{cn}</b><small>{vi}</small></button>)}</div>
             <p>MÀU TÓC</p><div className="swatch-row">{HAIRS.map((c,i) => <button key={c} aria-label={`Màu tóc ${i+1}`}
               className={appearance.hair === i ? "selected" : ""} style={{ backgroundColor:c }} onClick={() => change({hair:i})} />)}</div>
