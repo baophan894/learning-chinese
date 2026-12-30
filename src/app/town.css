@@ -219,7 +219,7 @@ button:enabled:active { scale: .97; }
   .hud-actions .sound-button,.quest-link { width: 40px; }
   .presence-status { top:57px; font-size: 11px; }
   .street-progress small { font-size: 10px; }
-  .inside .word-count { display: none; }
+  .hud-back ~ .word-count { display: none; }
   .room { padding: 72px 8px 24px; }
   .room-content { padding: 10px; overflow-wrap:anywhere; }
   .room-content .bezel-inner { padding: 14px 10px; }

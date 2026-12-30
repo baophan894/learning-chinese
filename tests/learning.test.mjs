@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HANZI_VOCAB, SENTENCE_PUZZLES, wordsFor } from '../src/data/hanziData.ts';
-import { SHOP_SHELF_ITEMS, orderLines, saleReward } from '../src/data/shelf.ts';
+import { SHOP_SHELF_ITEMS, orderLines, saleReward, shopInventory } from '../src/data/shelf.ts';
 import { MENU_DISHES } from '../src/data/shopData.ts';
 
 test('Each word is identifiable and its unaccented spelling matches the displayed pinyin', () => {
@@ -38,6 +38,19 @@ test('Market stock links to matching cards and no two items have the same name a
       assert.doesNotMatch(line.pinyin,/undefined|\p{Script=Han}/u);
       assert.ok(line.meaning.includes(String(qty)));
     }
+  }
+});
+
+test('Every unlock fits on the two three-tier shelves and has separate stock', () => {
+  const items = shopInventory(MENU_DISHES);
+  assert.equal(items.length, SHOP_SHELF_ITEMS.length + MENU_DISHES.length);
+  assert.equal(new Set(items.map(item => item.id)).size, items.length);
+  for (const side of ['left', 'right']) {
+    assert.ok(items.filter(item => item.shelf === side).length <= 9);
+  }
+  for (const item of items) {
+    assert.ok(['left', 'right'].includes(item.shelf));
+    assert.ok(orderLines(item, 2).hanzi.endsWith(item.hanzi + '。'));
   }
 });
 
