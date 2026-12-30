@@ -24,7 +24,7 @@ npm start
 ## Cách chơi
 
 - Chạm một tiệm hay cư dân để đi tới. Chạm đường, dùng cụm nút điều hướng, WASD hoặc phím mũi tên để tự đi. Bản đồ đưa bạn đến thẳng một trong tám tiệm.
-- Tại chợ sỉ, chọn món, xem chữ, nghe rồi trả lời. Lần đầu nhập đúng từng món nhận 15 xu và 18 XP. Ôn lại giúp bổ sung hàng. Trong tiệm, chạm vào món trên sạp theo đúng số lượng khách gọi, rồi bấm máy tính tiền để giao hàng và nhận xu. Xem nghĩa sẽ bỏ phần tiền boa.
+- Tại chợ sỉ, chọn món, xem chữ, nghe rồi trả lời. Lần đầu nhập đúng từng món nhận 15 xu và 18 XP. Ôn lại giúp bổ sung hàng. Trong tiệm, chạm vào món trên kệ Bán chạy, Hàng mới hoặc trong tủ Đồ lạnh theo đúng số lượng khách gọi, rồi bấm máy tính tiền để giao hàng và nhận xu. Xem nghĩa sẽ bỏ phần tiền boa. Đồng hồ bắt đầu lúc 9 giờ mỗi lần vào tiệm và dừng khi đóng cửa. Nút ×1, ×2, ×3 đổi tốc độ đồng hồ và khách. Số đơn đã bán trong ngày hiển thị theo từng mốc 14 đơn.
 - Tiệm bánh, quán mì, tiệm may và tiệm đèn có bài học riêng. Các từ trả lời đúng được ghi vào sổ từ.
 - Chọn **Luyện HSK** để vào quán trà. Chọn cấp cho cả năm trò chơi. Sổ từ có thêm bộ lọc chủ đề. Phát âm dùng giọng tiếng Trung do trình duyệt và thiết bị cung cấp.
 - Nhiệm vụ tính theo ngày trên máy người chơi. Mở cài đặt để xem XP, ngọc, nâng cấp, hướng dẫn và đăng xuất.

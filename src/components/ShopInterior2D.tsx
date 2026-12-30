@@ -1,17 +1,30 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Eye, RefreshCw, Store, TrendingUp, Volume2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { ArrowLeft, Eye, RefreshCw, Settings, Star, TrendingUp, Volume2 } from "lucide-react";
 import { MENU_DISHES } from "@/data/shopData";
 import { SHOP_SHELF_ITEMS, orderLines, saleReward, type ShelfItem } from "@/data/shelf";
 import type { UserProfile } from "@/lib/store";
 import { playClickSound, playCoinSound, playErrorSound, speakChinese } from "@/lib/sound";
-import { DishArt2D } from "./assets/DishArt2D";
+import { ShopGoods } from "./assets/ShopGoods";
+import { PlayerArt, type Appearance } from "./assets/CityArt";
+import { SoundButton } from "./GameWelcome";
 import "./shop.css";
 
 const names = ["小雨","马老师","老陈","小美","张先生"];
-const produce = ["pingguo","xigua","chengzi","xiangjiao"];
-type Item = ShelfItem & { xp?: number; art?: string };
+const guests: Appearance[] = [
+  {gender:"female",skin:0,hair:0,style:4,outfit:0,accessory:0},
+  {gender:"female",skin:2,hair:1,style:0,outfit:2,accessory:1},
+  {gender:"male",skin:2,hair:5,style:2,outfit:1,accessory:0},
+  {gender:"female",skin:1,hair:2,style:1,outfit:3,accessory:3},
+  {gender:"male",skin:1,hair:1,style:1,outfit:4,accessory:0},
+];
+const sections = [
+  { key:"hot", cn:"热卖", vi:"Bán chạy" },
+  { key:"new", cn:"新货", vi:"Hàng mới" },
+  { key:"cold", cn:"冷饮", vi:"Đồ lạnh" },
+] as const;
+type Item = ShelfItem & { xp?: number; special?: boolean };
 type Receipt = ReturnType<typeof saleReward>;
 
 function nextGuest(vipBonus: boolean, previous?: number) {
@@ -26,39 +39,55 @@ function newOrder(items: Item[], guest: number, vipBonus: boolean) {
   return { guest, vip: guest >= 3, next: nextGuest(vipBonus,guest), item, qty, ...orderLines(item,qty) };
 }
 
-// The crop for the upper row stops just before the hats in the lower row.
-function ShopSprite({index, className}: {index:number; className:string}) {
-  const x = (index % 3)*512;
-  const y = index < 3 ? 0 : 500;
-  return <svg className={className} viewBox={`${x} ${y} 512 ${index < 3 ? 500 : 524}`} aria-hidden="true">
-    <image href="/art/shop-guests.webp" width="1536" height="1024"/>
+function Shopper({index,className}: {index:number;className:string}) {
+  return <svg className={className} viewBox="0 0 100 100" aria-hidden="true">
+    <PlayerArt appearance={guests[index]}/>
+    {index === 2 && <g stroke="#503122" strokeWidth="2" strokeLinejoin="round">
+      <path d="M10 30 L50 4 L90 30Z" fill="#f1c173"/>
+      <path d="M26 21 H74 M38 13 H62" stroke="#be843f" />
+    </g>}
+    {index === 4 && <g stroke="#503122" strokeWidth="2">
+      <path d="M19 29 Q24 7 50 7 Q76 7 81 29Z" fill="#30344a"/>
+      <path d="M50 8 V29 M44 9 Q36 16 36 29 M56 9 Q64 16 64 29" stroke="#666579" fill="none"/>
+      <circle cx="50" cy="7" r="4" fill="#cb3732"/>
+    </g>}
   </svg>;
 }
 
-function StockArt({item, count}: {item:Item; count:number}) {
-  const pile = produce.includes(item.id) || item.id === "shui" || item.id === "niunai";
-  return <span className="goods">
-    {pile && count > 1 && <DishArt2D dishId={item.id} className="extra left"/>}
-    {pile && count > 2 && <DishArt2D dishId={item.id} className="extra right"/>}
-    <DishArt2D dishId={item.art ?? item.id} className="sample"/>
-    {item.art && item.art !== "naicha" && count > 0 && <i className="steam" aria-hidden="true"/>}
-    <small>×{count}</small>
-  </span>;
+function ShiftClock({open,speed}: {open:boolean;speed:number}) {
+  const [minutes,setMinutes] = useState(9*60);
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setInterval(()=>setMinutes(m=>(m+1)%(24*60)),3000/speed);
+    return ()=>window.clearInterval(timer);
+  },[open,speed]);
+  return <time>{Math.floor(minutes/60)}:{String(minutes%60).padStart(2,"0")}</time>;
 }
 
-export default function ShopInterior2D({user,onUpdateUser,onOpenUpgrades}:{
+export default function ShopInterior2D({user,onUpdateUser,onOpenUpgrades,onExit,onLibrary,onMenu}:{
   user:UserProfile;
   onUpdateUser:(fn:(p:UserProfile)=>UserProfile)=>void;
   onOpenUpgrades:()=>void;
+  onExit:()=>void;
+  onLibrary:()=>void;
+  onMenu:()=>void;
 }) {
-  const items = useMemo<Item[]>(() => [
-    ...SHOP_SHELF_ITEMS.filter(i=>produce.includes(i.id)),
-    ...SHOP_SHELF_ITEMS.filter(i=>!produce.includes(i.id)),
-    ...MENU_DISHES.filter(d => user.unlockedDishes.includes(d.id)).map(d => ({
-      ...d, id: "dish:"+d.id, art: d.id === "cha" ? "hotTea" : d.id, xp: d.xpReward,
-      measureWord: d.id === "cha" || d.id === "naicha" ? "杯" : d.id === "miantiao" ? "碗" : "份", shelf: "hot" as const,
-    })),
-  ],[user.unlockedDishes]);
+  const items = useMemo<Item[]>(() => {
+    const specials = MENU_DISHES.filter(d => user.unlockedDishes.includes(d.id));
+    // The third row holds two dishes. Move the melon to the fridge when all three hot dishes are stocked.
+    const hotDishes = ["baozi","jiaozi","kaoya"];
+    const moveMelon = hotDishes.every(id => user.unlockedDishes.includes(id));
+    const stock = SHOP_SHELF_ITEMS.map(i => moveMelon && i.id === "xigua"
+      ? {...i, shelf:"cold" as const} : i);
+    return [...stock, ...specials.map((d):Item => ({
+      ...d, id: "dish:"+d.id, special:true, xp:d.xpReward,
+      measureWord:d.id==="cha" || d.id==="naicha" ? "杯" : d.id==="miantiao" ? "碗" : "份",
+      shelf:d.id==="naicha" ? "cold" : hotDishes.includes(d.id) ? "hot" : "new",
+    }))];
+  },[user.unlockedDishes]);
+  const [speed,setSpeed] = useState(1);
+  const sold = user.stats.customersServed - (user.dailyStart?.customersServed ?? 0);
+  const target = Math.max(1,Math.ceil(sold / 14))*14;
   const [open,setOpen] = useState(true);
   const vipBonus = user.purchasedUpgrades.includes("neon_sign");
   const [order,setOrder] = useState(() => newOrder(items,nextGuest(vipBonus),vipBonus));
@@ -82,9 +111,9 @@ export default function ShopInterior2D({user,onUpdateUser,onOpenUpgrades}:{
 
   useEffect(() => {
     if (!receipt) return;
-    const id = setTimeout(advance,1900);
+    const id = setTimeout(advance,1900/speed);
     return () => clearTimeout(id);
-  },[receipt,advance]);
+  },[receipt,advance,speed]);
 
   function pick(item: Item) {
     if (!open || ready || receipt || short) return;
@@ -113,61 +142,88 @@ export default function ShopInterior2D({user,onUpdateUser,onOpenUpgrades}:{
   const prompt = receipt ? `+¥${receipt.coins} · +${receipt.xp} XP · +${receipt.reputation} uy tín`
     : short ? "Không đủ hàng. Nhập đầy kệ nhé!" : ready ? "Bấm máy tính tiền để giao hàng"
     : message || (packed ? "Lấy thêm 1 món nữa" : "Chạm vào món khách gọi");
-  return <section className="store-interior" aria-label={user.shopName}>
-    <div className="shop-hall">
-      <header>
-        <button disabled={!!receipt} onClick={()=>setOpen(!open)}><Store size={17}/>{open ? "Đóng cửa" : "Mở cửa"}</button>
-        <h2 title={user.shopName}>{user.shopName}</h2>
-        <div>
-          <button aria-label="Nhập đầy kệ" title="Nhập đầy kệ" disabled={!!receipt} onClick={()=>{
-            onUpdateUser(p=>({...p,stock:{}})); setMessage("Đã nhập đầy kệ."); playCoinSound();
-          }}><RefreshCw size={17}/><span>Nhập đầy kệ</span></button>
-          <button aria-label="Nâng cấp" title="Nâng cấp" onClick={onOpenUpgrades}><TrendingUp size={17}/><span>Nâng cấp</span></button>
+  return <section className="store-interior" aria-label={user.shopName} style={{"--pace":speed} as CSSProperties}>
+    <header className="store-hud">
+      <div><span><b>元</b> ¥{user.coins}</span>
+        <span title="Chuỗi ngày chơi" lang="zh-CN">第{user.streak}天</span>
+        <button onClick={onLibrary}><b lang="zh-CN">学</b>{user.masteredWords.length} từ</button>
+        <span title="Uy tín"><Star fill="#eca920" stroke="#99620c" size={17}/>{user.reputation}</span>
+      </div>
+      <div>
+        <span><ShiftClock open={open} speed={speed}/> · Đã bán {sold}/{target}</span>
+        <button onClick={()=>setSpeed(speed===3?1:speed+1)} title="Tốc độ ca bán hàng" aria-label={`Tốc độ ×${speed}`}>×{speed}</button>
+        <button className="shop-menu" aria-label="Cài đặt" onClick={onMenu}><Settings size={19}/></button>
+        <SoundButton/>
+      </div>
+    </header>
+    <div className="shop-stage">
+      <div className="shop-actions">
+        <button disabled={!!receipt} onClick={()=>setOpen(!open)} aria-label={open ? "打烊 Đóng cửa" : "开店 Mở cửa"}>
+          <strong lang="zh-CN">{open ? "打烊" : "开店"}</strong><b>{open ? "Đóng cửa" : "Mở cửa"}</b>
+        </button>
+        <button aria-label="Nhập đầy kệ" title="Nhập đầy kệ" disabled={!!receipt} onClick={()=>{
+          onUpdateUser(p=>({...p,stock:{}})); setMessage("Đã nhập đầy kệ."); playCoinSound();
+        }}><RefreshCw size={16}/><span>Nhập đầy kệ</span></button>
+        <button aria-label="Nâng cấp" title="Nâng cấp" onClick={onOpenUpgrades}><TrendingUp size={16}/><span>Nâng cấp</span></button>
+      </div>
+      <svg className="garland" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M0 15 Q180 60 500 18 Q760 56 1000 12" fill="none" stroke="#59837e" strokeWidth="4"/>
+        {[343,897].map(x=><g key={x} stroke="#503223" strokeWidth="3">
+          <path d={`M${x} 32 v15`}/><ellipse cx={x} cy="56" rx="11" ry="17" fill="#ffc94d"/>
+        </g>)}
+      </svg>
+      <div className="fu" aria-hidden="true"><span>福</span></div>
+      <div className="shop-floor"/>
+      <div className="shelf">
+        {sections.map(({key,cn,vi})=><section className={`rack ${key}`} key={key} aria-label={vi}>
+          <h3><span lang="zh-CN">{cn}</span> · {vi}</h3>
+          <div className="rack-stock">
+            {items.filter(item=>item.shelf===key).map(item=>{
+              const count = available(item) - (!receipt && item.id===order.item.id ? packed : 0);
+              return <button key={item.id} data-empty={!count} disabled={!open || !!receipt || !!ready || short || !count}
+                title={item.meaning} onClick={()=>pick(item)}>
+                <span className="goods">
+                  <ShopGoods id={item.id}/>
+                  {count>1 && key!=="cold" && <ShopGoods id={item.id}/>}
+                  <small>×{count}</small>
+                </span>
+                <span className="shelf-label" lang="zh-CN">{item.hanzi}</span>
+              </button>;
+            })}
+          </div>
+        </section>)}
+      </div>
+      <div className="checkout">
+        <svg className="cashier" viewBox="0 0 100 100" aria-label="Chủ tiệm" role="img"><PlayerArt appearance={user.appearance}/></svg>
+        <div className="counter"><h2 title={user.shopName}>{user.shopName}</h2></div>
+        <button className="register" disabled={!ready || !open} onClick={checkout}
+          aria-label={ready && open ? `Tính tiền · Thu ¥${gain.coins}` : "Tính tiền"}>
+          <span>{receipt ? "Đã thu" : ready && open ? `Thu ¥${gain.coins}` : "¥ ----"}</span>
+          <i/><i/><i/>
+        </button>
+        <div className="tray" role="group" aria-label={`Khay hàng, đã lấy ${packed} trên ${order.qty}`}>
+          {open && !receipt && Array.from({length:packed},(_,i)=><ShopGoods id={order.item.id} key={i}/>)}
+          {receipt && <span>元</span>}
         </div>
-      </header>
+      </div>
+      <button className="shop-exit hud-back" onClick={onExit} aria-label="出口 Ra phố"><ArrowLeft/><span lang="zh-CN">出口</span></button>
       {open ? <>
-        <ShopSprite index={order.next} className="waiting-guest" key={order.next}/>
-        <div key={order.guest} className={`customer${receipt ? " leaving" : ""}`}>
-          <ShopSprite index={order.guest} className="shopper"/>
-        </div>
+        <Shopper index={order.next} key={`wait-${order.next}`} className="waiting-guest"/>
+        <Shopper index={order.guest} key={order.guest} className={`customer${receipt ? " leaving" : ""}`}/>
         <div className="order" key={order.hanzi+order.guest} aria-live="polite">
-          <b><span lang="zh-CN">{names[order.guest]}</span>{order.vip && " · VIP"}{order.item.art && " · Đơn đặc biệt"}</b>
-          <h3 lang="zh-CN">{receipt ? "谢谢！" : order.hanzi}</h3>
-          <p>{receipt ? "Xièxie! · Cảm ơn!" : order.pinyin}</p>
+          <div className="order-main">
+            <b><span lang="zh-CN">{names[order.guest]}</span>{order.vip && " · VIP"}{order.item.special && " · Đơn đặc biệt"}</b>
+            <h3 lang="zh-CN">{receipt ? "谢谢！" : order.hanzi}</h3>
+            <p>{receipt ? "Xièxie! · Cảm ơn!" : order.pinyin}</p>
+          </div>
           {!receipt && <div className="order-tools">
-            <button onClick={()=>speakChinese(order.hanzi)}><Volume2 size={17}/>Nghe</button>
+            <button onClick={()=>speakChinese(order.hanzi)}><Volume2 size={16}/>Nghe</button>
             {short ? <button onClick={advance}>Bỏ qua đơn</button> :
-              <button disabled={hint} onClick={()=>setHint(true)} title="Xem nghĩa sẽ mất tiền boa"><Eye size={17}/>Xem nghĩa</button>}
+              <button disabled={hint} onClick={()=>setHint(true)} title="Xem nghĩa sẽ mất tiền boa"><Eye size={16}/>Xem nghĩa</button>}
           </div>}
-          {hint && !receipt && <p className="translation">{order.meaning} Không có boa.</p>}
+          <p role="status" className="sale-message">{hint && !receipt && !message && !ready ? order.meaning+" Không có boa." : prompt}</p>
         </div>
       </> : <div className="store-rest"><button className="game-button" onClick={()=>setOpen(true)}>Mở cửa đón khách</button></div>}
-    </div>
-    <div className="till">
-      <div className="tray" role="group" aria-label={`Khay hàng, đã lấy ${packed} trên ${order.qty}`}>
-        {open && !receipt && Array.from({length:order.qty},(_,i)=>
-          <span className="tray-space" key={i}>{packed>i && <DishArt2D dishId={order.item.art ?? order.item.id} className="packed"/>}</span>)}
-        {receipt && <>
-          <DishArt2D dishId={order.item.art ?? order.item.id} className="hand-off"/>
-          <DishArt2D dishId="gold" className="payment"/>
-        </>}
-      </div>
-      <p role="status" className="sale-message">{open ? prompt : "Tiệm đang nghỉ"}</p>
-      <button className="register" disabled={!ready || !open} onClick={checkout} aria-label={ready && open ? `Tính tiền · Thu ¥${gain.coins}` : "Tính tiền"}>
-        <ShopSprite index={5} className="machine"/>
-        <span>{receipt ? "Đã thu" : ready && open ? `Thu ¥${gain.coins}` : "Tính tiền"}</span>
-      </button>
-    </div>
-    <div className="shelf" role="group" aria-label="Sạp hàng" data-count={items.length}>
-      {items.map(item => {
-        const count = available(item) - (!receipt && item.id===order.item.id ? packed : 0);
-        return <button key={item.id} className={item.art ? "special" : undefined} data-empty={!count}
-          disabled={!open || !!receipt || !!ready || short || !count} onClick={()=>pick(item)}
-          title={item.meaning}>
-          <StockArt item={item} count={count}/>
-          <span lang="zh-CN">{item.hanzi}</span>
-        </button>;
-      })}
     </div>
   </section>;
 }

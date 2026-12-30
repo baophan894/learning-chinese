@@ -95,7 +95,7 @@ export default function HomePage() {
 
   return <div className={outside ? "game outside" : "game inside"}>
     <div inert={step !== null}>
-      <header className="game-hud">
+      {scene !== "my_shop" && <header className="game-hud">
         <div className="hud-stats">
           {!outside && <button className="hud-back" aria-label="Ra phố" onClick={() => go("street")}><ArrowLeft size={18}/> Ra phố</button>}
           <div className="hud-pill"><span className="hud-icon coin">元</span> ¥{user.coins}</div>
@@ -108,7 +108,7 @@ export default function HomePage() {
           <SoundButton />
           <button className="sound-button" aria-label="Cài đặt" onClick={() => setPanel("menu")}><Settings size={22}/></button>
         </div>
-      </header>
+      </header>}
       {outside ? <>
         <Street user={user} initialPoint={point} paused={!!panel || step !== null}
           onOpenUpgrades={() => go("upgrades")} onEnterBuilding={go}/>
@@ -119,7 +119,8 @@ export default function HomePage() {
       </> : <main className="room" tabIndex={0} key={scene}>
         <div className="room-content">
           {Room && <Room {...props}/>}
-          {scene === "my_shop" && <Shop {...props} onOpenUpgrades={() => go("upgrades")}/>}
+          {scene === "my_shop" && <Shop {...props} onOpenUpgrades={() => go("upgrades")}
+            onExit={() => go("street")} onLibrary={() => go("library")} onMenu={() => setPanel("menu")}/>}
           {scene === "wholesale" && <Market {...props} onExit={() => go("my_shop")}/>}
           {(scene === "bakery" || scene === "noodles" || scene === "tailor" || scene === "lanterns") &&
             <Lesson {...props} shopId={scene}/>}
